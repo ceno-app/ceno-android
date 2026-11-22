@@ -434,7 +434,7 @@
     <string name="test_metrics_dialog_failed">Las métricas de prueba no han sido enviadas al cliente local</string>
     <string name="dialog_external_url_message">Pulse continuar para abrir la siguiente URL -\n\n%1$s</string>
     <string name="dialog_external_url_title">¿Está seguir que desea abrir las URL desde aplicaciones externas?</string>
-    <string name="preferences_verify_external_url">Advierta antes de abrir URLs de otras aplicaciones</string>
+    <string name="preferences_verify_external_url">Advierta antes de abrir las URL de otras apls</string>
     <string name="secure_screen_category">Pantalla segura</string>
     <string name="preferences_secure_screen">Habilitar pantalla segura</string>
     <string name="preferences_secure_screen_summary">Oculta la vista actual cuando intercambia las aplicaciones y previene capturas de pantalla</string>
@@ -450,4 +450,22 @@
     <string name="dns_protocol_over_https_with_fallback_to_system_dns">DNS-over-HTTPS con retroceso al DNS del sistema</string>
     <string name="dns_category">Protocolo de DNS</string>
     <string name="edit_bookmark_label">Editar</string>
+    <string name="default_telegram_channel">https://tg.ceno.app</string>
+    <string name="telegram_topsites_title">Telegram</string>
+    <string name="preferences_hide_telegram_channels">Ocultar canales de Telegram</string>
+    <string name="telegram_channels_bookmark_folder_title">Canales Telegram</string>
+    <string name="saved_in_bookmarks">Guardado en \"Marcadores\"</string>
+    <string name="preferences_access_local_network">Acceso a red local</string>
+    <string name="back_button_description">botón atrás</string>
+    <string name="preferences_log_level">Nivel bitácora</string>
+    <string name="change_log_level">Cambiar nivel de bitácora</string>
+    <string name="mozac_browser_errorpages_archive_check_button" tools:ignore="UnusedResources">Compruebe la existencia de una versión archivada</string>
+    <string name="mozac_browser_errorpages_archive_checking" tools:ignore="UnusedResources">Verificación de archivador</string>
+    <string name="mozac_browser_errorpages_archive_retry" tools:ignore="UnusedResources">Intente de nuevo.</string>
+    <string name="mozac_browser_errorpages_archive_search_web" tools:ignore="UnusedResources">Búsqueda en la Web</string>
+    <string name="mozac_browser_errorpages_archive_unreachable" tools:ignore="UnusedResources">No es capaz de alcanzar al servicio de archivador.</string>
+    <string name="mozac_feature_prompts_update_address_prompt_title" tools:ignore="UnusedResources">¿Actualizo dirección?</string>
+    <string name="mozac_browser_errorpages_archive_not_found" tools:ignore="UnusedResources">Versión archivada no encontrada.</string>
+    <string name="hide_telegram_channel">Ocultar</string>
+    <string name="unhide_telegram_channel">Desocultar</string>
 </resources>
