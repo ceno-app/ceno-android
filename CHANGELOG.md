@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## v2.13.0 - 2026-11-20
+## v2.13.0 - 2026-11-24
 
 ### Changed
 
@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Update Ceno Extension to 1.13.0
 - Support for Ouinet v7 protocol
 - Update Android-Components to 160.0
+- Update uBlock Origin to 1.77.0
 
 ### Fixed
 
