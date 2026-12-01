@@ -470,7 +470,10 @@ object CenoSettings {
             try {
                 context.components.core.client.fetch(request)
                     .use { response ->
-                        if (response.status == 200) {
+                        if (response.status == 200 || response.status == 302) {
+                            // Accept 200 or 302 as a successful response
+                            // this is a workaround for frontend sending redirects to api requests
+                            // eventually should handle redirects properly
                             Logger.debug("webClientRequest succeeded try $tries")
                             Logger.debug("Response header: ${response.headers}")
                             responseBody = response.body.string()
@@ -551,7 +554,8 @@ object CenoSettings {
                     url = request,
                     headers = MutableHeaders(
                         "X-Ouinet-Front-End-Token" to context.components.ouinet.metricsFrontendToken,
-                    )
+                    ),
+                    redirect = Request.Redirect.MANUAL,
                 )
             ).let { response ->
 
