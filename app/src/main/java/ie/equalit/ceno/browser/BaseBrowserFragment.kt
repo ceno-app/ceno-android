@@ -787,6 +787,12 @@ abstract class BaseBrowserFragment : Fragment(), UserInteractionHandler {
                     // set sources progress bar
                     val response = JSONObject(message)
 
+//                    val response = completeResponse.getJSONObject("stats")
+
+                    if (tab.content.title == "Error Page") {
+                        println()
+                    }
+
                     val extTabUrl = if (response.has(URL)) response.getString(URL)
                         .withoutScheme() else "0"
                     if (url == extTabUrl) {
