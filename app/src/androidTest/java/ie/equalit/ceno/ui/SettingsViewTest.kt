@@ -533,4 +533,52 @@ class SettingsViewTest {
                 verifyMetricsButton()
             }
     }
+
+    @Test
+    fun sourceToggleRestartOuinetTest() {
+        navigationToolbar {
+        }.openThreeDotMenu {
+        }.openSettings {
+            Thread.sleep(5000)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA) {
+                scrollToText("Website sources")
+            } else {
+                clickDownRecyclerView(16)
+            }
+            Thread.sleep(5000)
+        }.openSettingsViewSources {
+            verifyWebsiteCheckbox()
+            verifyWebsiteSummary()
+            verifyWebsiteCheckboxValue(true)
+            toggleWebsiteCheckbox(false)
+            verifyWebsiteCheckboxValue(false)
+        }.goBack {
+        }.goBack {
+        }.openThreeDotMenu {
+        }.openSettings {
+            // Force restart of Ouinet client by toggling bridge mode
+            Thread.sleep(2000)
+            verifyBridgeModeToggle()
+            verifyBridgeModeSummary()
+            clickBridgeModeToggle()
+            waitForBridgeModeDialog()
+            Thread.sleep(20000)
+            waitForThankYouDialog()
+            clickOk()
+        }.goBack {
+        }.openThreeDotMenu {
+        }.openSettings {
+            Thread.sleep(5000)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA) {
+                scrollToText("Website sources")
+            } else {
+                clickDownRecyclerView(16)
+            }
+            Thread.sleep(5000)
+        }.openSettingsViewSources {
+            verifyWebsiteCheckbox()
+            verifyWebsiteSummary()
+            verifyWebsiteCheckboxValue(false)
+        }
+    }
 }

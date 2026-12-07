@@ -12,6 +12,7 @@ import androidx.test.uiautomator.By
 import androidx.test.uiautomator.Until
 import ie.equalit.ceno.R
 import ie.equalit.ceno.helpers.TestAssetHelper
+import ie.equalit.ceno.helpers.assertIsChecked
 import ie.equalit.ceno.helpers.hasCousin
 import org.hamcrest.BaseMatcher
 import org.hamcrest.CoreMatchers
@@ -34,6 +35,10 @@ class SettingsViewSourcesRobot {
     fun verifyPubliclySummary(): ViewInteraction = assertPubliclySummary()
     fun verifySharedCheckbox(): ViewInteraction = assertSharedCheckbox()
     fun verifySharedSummary(): ViewInteraction = assertSharedSummary()
+
+    fun verifyWebsiteCheckboxValue(value: Boolean) {
+        websiteCheckbox().assertIsChecked(value)
+    }
 
     fun toggleWebsiteCheckbox(value: Boolean) {
         websiteCheckbox().perform(setChecked(value))
