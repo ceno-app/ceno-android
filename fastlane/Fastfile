@@ -214,6 +214,15 @@ platform :android do
     end
   end
 
+  desc "Build test APKs and run test suite script"
+  lane :startTestSuite do
+      setVersionCodes
+      assembleDebugTest
+      Dir.chdir("../scripts") do
+        sh "./start_testsuite.sh -u -n ${VERSION_NAME}"
+      end
+  end
+
   desc "Prepare release APKS, AAB, and release notes"
   lane :prepareRelease do
       setVersionName
