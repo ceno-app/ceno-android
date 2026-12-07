@@ -6,28 +6,28 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <androidx.preference.CheckBoxPreference
-        android:defaultValue="false"
+        android:defaultValue="true"
         android:key="@string/pref_key_ceno_sources_origin"
         android:summary="@string/preferences_ceno_sources_origin_summary"
         android:title="@string/preferences_ceno_sources_origin"
         app:iconSpaceReserved="false" />
 
     <androidx.preference.CheckBoxPreference
-        android:defaultValue="false"
+        android:defaultValue="true"
         android:key="@string/pref_key_ceno_sources_private"
         android:summary="@string/preferences_ceno_sources_private_summary"
         android:title="@string/preferences_ceno_sources_private"
         app:iconSpaceReserved="false" />
 
     <androidx.preference.CheckBoxPreference
-        android:defaultValue="false"
+        android:defaultValue="true"
         android:key="@string/pref_key_ceno_sources_public"
         android:summary="@string/preferences_ceno_sources_public_summary"
         android:title="@string/preferences_ceno_sources_public"
         app:iconSpaceReserved="false" />
 
     <androidx.preference.CheckBoxPreference
-        android:defaultValue="false"
+        android:defaultValue="true"
         android:key="@string/pref_key_ceno_sources_shared"
         android:summary="@string/preferences_ceno_sources_peers_summary"
         android:title="@string/preferences_ceno_sources_peers"

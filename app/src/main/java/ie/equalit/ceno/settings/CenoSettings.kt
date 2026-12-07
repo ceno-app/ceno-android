@@ -146,30 +146,6 @@ object CenoSettings {
             }
     }
 
-    private fun setCenoSourcesOrigin(context: Context, value: Boolean) {
-        val key = context.getString(R.string.pref_key_ceno_sources_origin)
-        PreferenceManager.getDefaultSharedPreferences(context)
-            .edit(commit = true) {
-                putBoolean(key, value)
-            }
-    }
-
-    private fun setCenoSourcesPrivate(context: Context, value: Boolean) {
-        val key = context.getString(R.string.pref_key_ceno_sources_private)
-        PreferenceManager.getDefaultSharedPreferences(context)
-            .edit(commit = true) {
-                putBoolean(key, value)
-            }
-    }
-
-    private fun setCenoSourcesPublic(context: Context, value: Boolean) {
-        val key = context.getString(R.string.pref_key_ceno_sources_public)
-        PreferenceManager.getDefaultSharedPreferences(context)
-            .edit(commit = true) {
-                putBoolean(key, value)
-            }
-    }
-
     private fun setCenoSourcesShared(context: Context, value: Boolean) {
         val key = context.getString(R.string.pref_key_ceno_sources_shared)
         PreferenceManager.getDefaultSharedPreferences(context)
@@ -498,9 +474,6 @@ object CenoSettings {
         val status = context.components.json.decodeFromString<OuinetStatus>(responseBody)
         Logger.debug("Response body: $status")
         setOuinetState(context, status.state)
-        setCenoSourcesOrigin(context, status.origin_access)
-        setCenoSourcesPrivate(context, status.proxy_access)
-        setCenoSourcesPublic(context, status.injector_access)
         setCenoSourcesShared(context, status.distributed_cache)
         status.local_cache_size?.let {
             setCenoCacheSize(context, bytesToString(status.local_cache_size))

@@ -33,6 +33,15 @@
     <androidx.preference.CheckBoxPreference
         android:key="@string/pref_key_ceno_sources_origin"
         android:defaultValue="true" />
+    <androidx.preference.CheckBoxPreference
+        android:key="@string/pref_key_ceno_sources_private"
+        android:defaultValue="true" />
+    <androidx.preference.CheckBoxPreference
+        android:key="@string/pref_key_ceno_sources_public"
+        android:defaultValue="true" />
+    <androidx.preference.CheckBoxPreference
+        android:key="@string/pref_key_ceno_sources_shared"
+        android:defaultValue="true" />
     <androidx.preference.SwitchPreferenceCompat
         android:key="@string/pref_key_ceno_enable_log"
         android:defaultValue="true" />
