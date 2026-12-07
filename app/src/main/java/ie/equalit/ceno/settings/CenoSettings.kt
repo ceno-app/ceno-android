@@ -149,7 +149,7 @@ object CenoSettings {
     private fun setCenoSourcesOrigin(context: Context, value: Boolean) {
         val key = context.getString(R.string.pref_key_ceno_sources_origin)
         PreferenceManager.getDefaultSharedPreferences(context)
-            .edit {
+            .edit(commit = true) {
                 putBoolean(key, value)
             }
     }
@@ -157,7 +157,7 @@ object CenoSettings {
     private fun setCenoSourcesPrivate(context: Context, value: Boolean) {
         val key = context.getString(R.string.pref_key_ceno_sources_private)
         PreferenceManager.getDefaultSharedPreferences(context)
-            .edit {
+            .edit(commit = true) {
                 putBoolean(key, value)
             }
     }
@@ -165,7 +165,7 @@ object CenoSettings {
     private fun setCenoSourcesPublic(context: Context, value: Boolean) {
         val key = context.getString(R.string.pref_key_ceno_sources_public)
         PreferenceManager.getDefaultSharedPreferences(context)
-            .edit {
+            .edit(commit = true) {
                 putBoolean(key, value)
             }
     }
@@ -173,7 +173,7 @@ object CenoSettings {
     private fun setCenoSourcesShared(context: Context, value: Boolean) {
         val key = context.getString(R.string.pref_key_ceno_sources_shared)
         PreferenceManager.getDefaultSharedPreferences(context)
-            .edit {
+            .edit(commit = true) {
                 putBoolean(key, value)
             }
     }
