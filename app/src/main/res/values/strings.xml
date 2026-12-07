@@ -571,4 +571,6 @@
     <string name="mozac_browser_errorpages_archive_not_found" tools:ignore="UnusedResources">Archive version not found.</string>
     <string name="hide_telegram_channel">Hide</string>
     <string name="unhide_telegram_channel">Unhide</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>

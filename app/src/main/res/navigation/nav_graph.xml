@@ -28,6 +28,10 @@
         app:popUpToInclusive="true" />
 
     <action
+        android:id="@+id/action_global_browser_error_page"
+        app:destination="@id/browserErrorPageFragment"/>
+
+    <action
         android:id="@+id/action_global_settings"
         app:destination="@id/settingsFragment" />
 
@@ -60,6 +64,12 @@
         android:name="ie.equalit.ceno.browser.BrowserFragment"
         android:label="@string/ceno_notification_home_description"
         tools:layout="@layout/fragment_browser" />
+
+    <fragment
+        android:id="@+id/browserErrorPageFragment"
+        android:name="ie.equalit.ceno.browser.BaseBrowserErrorPageFragment"
+        android:label="@string/ceno_notification_home_description"
+        tools:layout="@layout/fragment_home" />
 
     <fragment
         android:id="@+id/settingsFragment"

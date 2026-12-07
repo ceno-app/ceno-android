@@ -787,117 +787,118 @@ abstract class BaseBrowserFragment : Fragment(), UserInteractionHandler {
                     // set sources progress bar
                     val response = JSONObject(message)
 
-//                    val response = completeResponse.getJSONObject("stats")
-
-                    if (tab.content.title == "Error Page") {
-                        println()
-                    }
-
-                    val extTabUrl = if (response.has(URL)) response.getString(URL)
-                        .withoutScheme() else "0"
-                    if (url == extTabUrl) {
-                        // Only update counts if the url included in the response matches the current tab url
-                        sourceCounts[url] = response
-                        requireContext().components.appStore.dispatch(
-                            AppAction.SourceCountsChange(
-                                sourceCounts
+                    if (response.has("showCustomErrorPage") &&
+                        response.getBoolean("showCustomErrorPage") &&
+                        tab.content.title == "Error Page"
+                    ) {
+                        findNavController().navigate(R.id.action_global_browser_error_page)
+                    } else {
+                        val extTabUrl = if (response.has(URL)) response.getString(URL)
+                            .withoutScheme() else "0"
+                        if (url == extTabUrl) {
+                            // Only update counts if the url included in the response matches the current tab url
+                            sourceCounts[url] = response
+                            requireContext().components.appStore.dispatch(
+                                AppAction.SourceCountsChange(
+                                    sourceCounts
+                                )
                             )
-                        )
-                    }
-                    sourceCounts[url]?.let { counts ->
-                        // update sources BottomSheet if the reference is not null
-                        webExtensionActionPopupPanel?.onCountsFetched(counts)
-
-                        val origin = if (counts.has(ORIGIN)) counts.getString(ORIGIN)
-                            .toFloat() else 0F
-                        val injector = if (counts.has(INJECTOR)) counts.getString(INJECTOR)
-                            .toFloat() else 0F
-                        val proxy = if (counts.has(PROXY)) counts.getString(PROXY)
-                            .toFloat() else 0F
-                        val distCache = if (counts.has(DIST_CACHE)) counts.getString(DIST_CACHE)
-                            .toFloat() else 0F
-
-                        if ((webPageLoadProgress == 100) || tab.content.fullScreen) {
-                            isFullyLoaded = true
-                            handler.removeCallbacksAndMessages(progressBarTrackerRunnable)
-                            handler.postDelayed(progressBarTrackerRunnable, HIDE_PROGRESS_BAR_DELAY)
-                        } else if (webPageLoadProgress < 100) {
-                            isFullyLoaded = false
-                            handler.removeCallbacksAndMessages(progressBarTrackerRunnable)
-                            binding.sourcesProgressBar.isGone = false
-
-                            // reset the status icon
-                            setStatusIcon()
                         }
+                        sourceCounts[url]?.let { counts ->
+                            // update sources BottomSheet if the reference is not null
+                            webExtensionActionPopupPanel?.onCountsFetched(counts)
 
-                        val sum = distCache + origin + injector + proxy
+                            val origin = if (counts.has(ORIGIN)) counts.getString(ORIGIN)
+                                .toFloat() else 0F
+                            val injector = if (counts.has(INJECTOR)) counts.getString(INJECTOR)
+                                .toFloat() else 0F
+                            val proxy = if (counts.has(PROXY)) counts.getString(PROXY)
+                                .toFloat() else 0F
+                            val distCache = if (counts.has(DIST_CACHE)) counts.getString(DIST_CACHE)
+                                .toFloat() else 0F
 
-                        binding.sourcesProgressBar.removeAllViews()
+                            if ((webPageLoadProgress == 100) || tab.content.fullScreen) {
+                                isFullyLoaded = true
+                                handler.removeCallbacksAndMessages(progressBarTrackerRunnable)
+                                handler.postDelayed(progressBarTrackerRunnable, HIDE_PROGRESS_BAR_DELAY)
+                            } else if (webPageLoadProgress < 100) {
+                                isFullyLoaded = false
+                                handler.removeCallbacksAndMessages(progressBarTrackerRunnable)
+                                binding.sourcesProgressBar.isGone = false
 
-                        // Add direct-from-website source
-                        if (origin > 0) binding.sourcesProgressBar.addView(
-                            requireContext().createSegment(
-                                origin.div(sum)
-                                    .times(100)
-                                    .run {
-                                        if (webPageLoadProgress == 100) this else this.times(
-                                            (100 - webPageLoadProgress).div(
-                                                100.0F
+                                // reset the status icon
+                                setStatusIcon()
+                            }
+
+                            val sum = distCache + origin + injector + proxy
+
+                            binding.sourcesProgressBar.removeAllViews()
+
+                            // Add direct-from-website source
+                            if (origin > 0) binding.sourcesProgressBar.addView(
+                                requireContext().createSegment(
+                                    origin.div(sum)
+                                        .times(100)
+                                        .run {
+                                            if (webPageLoadProgress == 100) this else this.times(
+                                                (100 - webPageLoadProgress).div(
+                                                    100.0F
+                                                )
                                             )
-                                        )
-                                    },
-                                R.color.ceno_sources_green
+                                        },
+                                    R.color.ceno_sources_green
+                                )
                             )
-                        )
 
-                        // Add via-ceno-network source
-                        if ((proxy + injector) > 0) binding.sourcesProgressBar.addView(
-                            requireContext().createSegment(
-                                (proxy + injector).div(sum)
-                                    .times(100)
-                                    .run {
-                                        if (webPageLoadProgress == 100) this else this.times(
-                                            (100 - webPageLoadProgress).div(
-                                                100.0F
+                            // Add via-ceno-network source
+                            if ((proxy + injector) > 0) binding.sourcesProgressBar.addView(
+                                requireContext().createSegment(
+                                    (proxy + injector).div(sum)
+                                        .times(100)
+                                        .run {
+                                            if (webPageLoadProgress == 100) this else this.times(
+                                                (100 - webPageLoadProgress).div(
+                                                    100.0F
+                                                )
                                             )
-                                        )
-                                    },
-                                R.color.ceno_sources_orange
+                                        },
+                                    R.color.ceno_sources_orange
+                                )
                             )
-                        )
 
-                        // Add via Ceno cache
-                        if (distCache > 0) binding.sourcesProgressBar.addView(
-                            requireContext().createSegment(
-                                distCache.div(sum)
-                                    .times(100)
-                                    .run {
-                                        if (webPageLoadProgress == 100) this else this.times(
-                                            (100 - webPageLoadProgress).div(
-                                                100.0F
+                            // Add via Ceno cache
+                            if (distCache > 0) binding.sourcesProgressBar.addView(
+                                requireContext().createSegment(
+                                    distCache.div(sum)
+                                        .times(100)
+                                        .run {
+                                            if (webPageLoadProgress == 100) this else this.times(
+                                                (100 - webPageLoadProgress).div(
+                                                    100.0F
+                                                )
                                             )
-                                        )
-                                    },
-                                R.color.ceno_sources_blue
+                                        },
+                                    R.color.ceno_sources_blue
+                                )
                             )
-                        )
 
-                        // Add progressbar if the webpage hasn't loaded completely
-                        if (webPageLoadProgress < 100) binding.sourcesProgressBar.addView(
-                            requireContext().createSegment(
-                                (100 - webPageLoadProgress).toFloat(),
-                                R.color.ceno_grey_300
+                            // Add progressbar if the webpage hasn't loaded completely
+                            if (webPageLoadProgress < 100) binding.sourcesProgressBar.addView(
+                                requireContext().createSegment(
+                                    (100 - webPageLoadProgress).toFloat(),
+                                    R.color.ceno_grey_300
+                                )
                             )
-                        )
-                    }
-                    if (sourceCounts[url] == null) {
-                        binding.sourcesProgressBar.removeAllViews()
-                        binding.sourcesProgressBar.addView(
-                            requireContext().createSegment(
-                                webPageLoadProgress.toFloat(),
-                                R.color.ceno_grey_300
+                        }
+                        if (sourceCounts[url] == null) {
+                            binding.sourcesProgressBar.removeAllViews()
+                            binding.sourcesProgressBar.addView(
+                                requireContext().createSegment(
+                                    webPageLoadProgress.toFloat(),
+                                    R.color.ceno_grey_300
+                                )
                             )
-                        )
+                        }
                     }
                 } else {
                     // The main point of this check is to make the progressBar visible (color accent) when the sources haven't been fetched yet
