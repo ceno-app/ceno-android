@@ -195,6 +195,7 @@ object CenoSettings {
             .getBoolean(
                 context.getString(R.string.pref_key_ceno_sources_public), true
             )
+
     fun getCenoCacheSize(context: Context): String? =
         PreferenceManager.getDefaultSharedPreferences(context)
             .getString(
@@ -291,13 +292,12 @@ object CenoSettings {
             }
     }
 
-    fun getLocalBTSources(context: Context): List<String>? {
+    fun getLocalBTSources(context: Context): Set<String>? {
         val sources = PreferenceManager.getDefaultSharedPreferences(context)
             .getString(
                 context.getString(R.string.pref_key_ouinet_extra_bittorrent_bootstraps), null
             ) ?: return null
-
-        return sources.split(" ")
+        return sources.split(" ").toSet()
     }
 
     fun setExtraBitTorrentBootstrap(context: Context, texts: Array<String>?) {

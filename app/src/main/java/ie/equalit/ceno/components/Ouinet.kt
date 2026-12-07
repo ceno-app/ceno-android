@@ -44,12 +44,17 @@ class Ouinet(
         )
         val cacheType = CenoSettings.getCacheType(context)
         val injectorTlsCert = BuildConfig.INJECTOR_TLS_CERT.assetToString(context)
+
+        val btBootstrapsByLocale = getBtBootstrapExtras() ?: emptySet()
+        val btBootstrapsConfigured = CenoSettings.getLocalBTSources(context) ?: emptySet()
+        val btBootstraps = btBootstrapsByLocale.union(btBootstrapsConfigured)
+
         val configBuilder = Config.ConfigBuilder(context)
             .setCacheHttpPubKey(BuildConfig.CACHE_PUB_KEY)
             .setInjectorTlsCert(injectorTlsCert)
             .setTlsCaCertStoreDir(context.resources.getString(R.string.cacert_file_path))
             .setCacheType(cacheType)
-            .setBtBootstrapExtras(getBtBootstrapExtras())
+            .setBtBootstrapExtras(btBootstraps)
             .setListenOnTcp(context.getString(R.string.loopback_ip) + ":" + BuildConfig.PROXY_PORT)
             .setFrontEndEp(context.getString(R.string.loopback_ip) + ":" + BuildConfig.FRONTEND_PORT)
             .setErrorPagePath(getErrorPagePath())
