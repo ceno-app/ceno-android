@@ -535,7 +535,8 @@ class SettingsViewTest {
     }
 
     @Test
-    fun sourceToggleRestartOuinetTest() {
+    fun sourceToggleRelaunchTest() {
+        // Toggle website source off
         navigationToolbar {
         }.openThreeDotMenu {
         }.openSettings {
@@ -554,18 +555,17 @@ class SettingsViewTest {
             verifyWebsiteCheckboxValue(false)
         }.goBack {
         }.goBack {
-        }.openThreeDotMenu {
-        }.openSettings {
-            // Force restart of Ouinet client by toggling bridge mode
-            Thread.sleep(2000)
-            verifyBridgeModeToggle()
-            verifyBridgeModeSummary()
-            clickBridgeModeToggle()
-            waitForBridgeModeDialog()
-            Thread.sleep(20000)
-            waitForThankYouDialog()
-            clickOk()
-        }.goBack {
+        }
+
+        // Relaunch application
+        browserActivityTestRule.restart()
+        onboarding {
+        }.skipOnboardingIfNeeded()
+        standby {
+        }.waitForStandbyIfNeeded()
+
+        // Check that website source toggle persists
+        navigationToolbar {
         }.openThreeDotMenu {
         }.openSettings {
             Thread.sleep(5000)
