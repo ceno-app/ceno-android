@@ -411,6 +411,8 @@ class SettingsViewTest {
     @SdkSuppress(minSdkVersion = 28, maxSdkVersion = 33)
     @Test
     fun enableLogFileTest() {
+        // Logging is enabled by default in debug builds, so disable first
+        disableLogFileTest()
         navigationToolbar {
         }.openThreeDotMenu {
             verifyOpenSettingsExists()
@@ -436,7 +438,6 @@ class SettingsViewTest {
     @SdkSuppress(minSdkVersion = 28, maxSdkVersion = 33)
     @Test
     fun disableLogFileTest() {
-        enableLogFileTest()
         navigationToolbar {
         }.openThreeDotMenu {
             verifyOpenSettingsExists()
@@ -470,17 +471,6 @@ class SettingsViewTest {
         }.openThreeDotMenu {
             verifyOpenSettingsExists()
         }
-            .openSettings {
-                Thread.sleep(5000)
-                clickDownRecyclerView(21)
-                Thread.sleep(5000)
-                verifyEnableLogFile()
-                clickEnableLogFile()
-            }
-            .goBack {
-            }
-            .openThreeDotMenu {
-            }
             .openSettings {
                 Thread.sleep(2000)
                 verifyBridgeModeToggle()
