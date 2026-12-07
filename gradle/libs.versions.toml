@@ -26,7 +26,7 @@ gradle_kotlin_plugin = "2.4.21"
 # Kotlin
 kotlin_coroutines = "1.11.0"
 kotlin_serialization = "1.13.0"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 
 # Testing
 testing_androidx_core = "1.7.0"
