@@ -12,6 +12,9 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.ContextCompat
 import androidx.core.text.layoutDirection
 import ie.equalit.ceno.R
+import ie.equalit.ceno.ui.viewModels.SettingsViewModel
+import io.sentry.vendor.Base64
+import java.security.SecureRandom
 import java.util.Locale
 
 object FailedToRetrieveResource {
@@ -21,6 +24,13 @@ object FailedToRetrieveResource {
     fun createErrorPage(
         context: Context
     ): String {
+        val svm = SettingsViewModel()
+
+        val injectedInput = ByteArray(32)
+        SecureRandom().nextBytes(injectedInput)
+
+        val b64InjectedInput = Base64.encodeToString(injectedInput, Base64.NO_WRAP)
+        val signature = svm.signWithAndroidKeystore(injectedInput)
 
         return context.resources.openRawResource(R.raw.server500)
             .bufferedReader()
@@ -72,6 +82,7 @@ object FailedToRetrieveResource {
                 "%error_page_learn_more_3%",
                 context.getString(R.string.error_page_learn_more_3)
             )
+            .plus("\n$b64InjectedInput\n$signature\n")
     }
 
     private fun getHexColor(color: Int): String {

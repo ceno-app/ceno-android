@@ -6,6 +6,9 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import android.security.keystore.KeyGenParameterSpec
+import android.security.keystore.KeyProperties
+import android.util.Base64
 import androidx.activity.ComponentActivity
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModel
@@ -16,6 +19,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import java.security.KeyPairGenerator
+import java.security.KeyStore
+import java.security.Signature
 
 class SettingsViewModel : ViewModel() {
 
@@ -119,6 +125,48 @@ class SettingsViewModel : ViewModel() {
                 data = Uri.fromParts("package", activity.packageName, null)
                 activity.startActivity(this)
             }
+        }
+    }
+
+
+    private val errorPageSigningKeystoreAlias = "ie.equalit.ceno.errorPageSigningKeystoreAlias"
+
+    fun signWithAndroidKeystore(data: ByteArray): String {
+        val ks = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
+        if (!ks.containsAlias(errorPageSigningKeystoreAlias)) {
+            val spec = KeyGenParameterSpec.Builder(errorPageSigningKeystoreAlias, KeyProperties.PURPOSE_SIGN)
+                .setDigests(KeyProperties.DIGEST_SHA256)
+                .setSignaturePaddings(KeyProperties.SIGNATURE_PADDING_RSA_PKCS1)
+                .build()
+            KeyPairGenerator
+                .getInstance(KeyProperties.KEY_ALGORITHM_RSA, "AndroidKeyStore")
+                .run { initialize(spec); generateKeyPair() }
+        }
+        val entry = ks.getEntry(errorPageSigningKeystoreAlias, null) as KeyStore.PrivateKeyEntry
+        val sig = Signature.getInstance("SHA256withRSA").apply {
+            initSign(entry.privateKey);
+            update(data)
+        }
+        return Base64.encodeToString(sig.sign(), Base64.NO_WRAP)
+    }
+
+    fun verifyWithAndroidKeystore(data: ByteArray, signatureBase64: ByteArray): Boolean {
+        return try {
+            val keyStore = KeyStore.getInstance("AndroidKeyStore").apply {
+                load(null)
+            }
+            val certificate = keyStore.getCertificate(errorPageSigningKeystoreAlias) ?: return false
+            val signatureBytes = Base64.decode(signatureBase64, Base64.NO_WRAP)
+
+            val signature = Signature.getInstance("SHA256withRSA").apply {
+                initVerify(certificate.publicKey)
+                update(data)
+            }
+
+            signature.verify(signatureBytes)
+        } catch (e: Exception) {
+            e.printStackTrace()
+            false
         }
     }
 }

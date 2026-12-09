@@ -25,6 +25,7 @@ import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.content.ContextCompat
 import androidx.core.view.isGone
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.fragment.findNavController
@@ -53,7 +54,9 @@ import ie.equalit.ceno.search.AwesomeBarWrapper
 import ie.equalit.ceno.settings.Settings
 import ie.equalit.ceno.tabs.TabCounterView
 import ie.equalit.ceno.ui.theme.ThemeManager
+import ie.equalit.ceno.ui.viewModels.SettingsViewModel
 import ie.equalit.ouinet.Ouinet
+import io.sentry.vendor.Base64
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.Dispatchers.Main
@@ -94,6 +97,10 @@ import mozilla.components.support.ktx.kotlinx.coroutines.flow.ifAnyChanged
 import mozilla.components.support.utils.DefaultDownloadFileUtils
 import org.json.JSONObject
 import org.mozilla.geckoview.WebExtension
+import java.io.File
+import java.security.MessageDigest
+import java.security.cert.CertificateFactory
+import java.security.cert.X509Certificate
 
 /**
  * Base fragment extended by [BrowserFragment].
@@ -157,6 +164,8 @@ abstract class BaseBrowserFragment : Fragment(), UserInteractionHandler {
 
     private lateinit var browsingModeManager: BrowsingModeManager
     internal lateinit var themeManager: ThemeManager
+
+    private val settingsViewModel: SettingsViewModel by viewModels()
 
     /**
      * Initializes themeManager, browsingModeManager, and permissions launchers
@@ -787,11 +796,15 @@ abstract class BaseBrowserFragment : Fragment(), UserInteractionHandler {
                     // set sources progress bar
                     val response = JSONObject(message)
 
-                    if (response.has("showCustomErrorPage") &&
+                    if (
+                        response.has("showCustomErrorPage") &&
                         response.getBoolean("showCustomErrorPage") &&
-                        tab.content.title == "Error Page"
+                        tab.content.title == getString(R.string.error_page_title) &&
+                        response.has("html")
                     ) {
-                        findNavController().navigate(R.id.action_global_browser_error_page)
+                        if (checkIsErrorPage(tab, response.getString("html"))) {
+                            findNavController().navigate(R.id.action_global_browser_error_page)
+                        }
                     } else {
                         val extTabUrl = if (response.has(URL)) response.getString(URL)
                             .withoutScheme() else "0"
@@ -1072,5 +1085,39 @@ abstract class BaseBrowserFragment : Fragment(), UserInteractionHandler {
                 }
             }
         }
+    }
+
+    private fun checkIsErrorPage(
+        tab: TabSessionState,
+        rawDom: String
+    ) : Boolean {
+        if (!tab.content.securityInfo.isSecure)
+            return false
+
+        val tabCert = tab.content.securityInfo.certificate ?: return false
+
+        val pem = File( requireComponents.ouinet.config.caRootCertPath).readText()
+        val trusted = CertificateFactory.getInstance("X.509")
+            .generateCertificate(pem.byteInputStream()) as X509Certificate
+
+        try {
+            tabCert.checkValidity()
+            tabCert.verify(trusted.publicKey)
+        } catch (e: Exception) { return false }
+
+        val dom = rawDom.split("\n").also {
+            if (it.size < 2 ) return false
+        }
+
+        val injectedData = try {
+            Base64.decode(dom[dom.size - 3].encodeToByteArray(), Base64.NO_WRAP)
+        } catch (e: Exception) {
+            e.printStackTrace()
+            return false
+        }
+
+        val injectedSignature = dom[dom.size - 2].encodeToByteArray()
+        return settingsViewModel
+            .verifyWithAndroidKeystore(injectedData, injectedSignature)
     }
 }
