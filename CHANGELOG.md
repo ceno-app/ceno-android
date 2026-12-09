@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v2.13.1 - 2026-12-09
+
+### Changed
+
+- Update Android-Components to 162.0
+- Update uBlock Origin to 1.77.4
+- Update cacert with bundle generated on Thu Dec 3 04:12:02 2026 GMT
+
+### Fixed
+
+- Bug with website sources being reset after quitting app
+- Bug with user-configured BT bootstrap setting not persisting
+
 ## v2.13.0 - 2026-11-24
 
 ### Changed
