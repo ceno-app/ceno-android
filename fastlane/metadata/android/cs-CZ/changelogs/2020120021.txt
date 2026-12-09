@@ -1,0 +1,17 @@
+### Přidáno
+
+- Žádost o přístup k místní síti v Androidu 17 a novějším
+- Nastavení úrovně protokolování
+
+### Změněno
+
+- Zástupci a kanály Telegramu se spravují v Záložkách
+- Jednotlivé kanály lze skrýt z domovské stránky
+- Kanál Free Media lze zcela sbalit
+- Oprávnění přesunuta do samostatné podnabídky nastavení
+- Android-Components 157.0.1; drobné úpravy překladů
+
+### Opraveno
+
+- Nefunkční odkazy na příručku Ceno pro es a my
+- Vylepšeno znečitelnění sestavení vydání na 80 %
