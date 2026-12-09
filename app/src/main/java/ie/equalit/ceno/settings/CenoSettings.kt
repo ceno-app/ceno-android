@@ -481,12 +481,10 @@ object CenoSettings {
         setOuinetVersion(context, status.ouinet_version)
         setOuinetBuildId(context, status.ouinet_build_id)
         setOuinetProtocol(context, status.ouinet_protocol)
-        setCenoEnableLog(context, status.logfile)
         setReachabilityStatus(context, status.udp_world_reachable)
         setLocalUdpEndpoint(context, status.local_udp_endpoints)
         setExternalUdpEndpoint(context, status.external_udp_endpoints)
         setPublicUdpEndpoint(context, status.public_udp_endpoints)
-        setExtraBitTorrentBootstrap(context, status.bt_extra_bootstraps)
         currentMetricsRecordId = status.current_metrics_record_id ?: ""
         if (shouldRefresh) context.components.cenoPreferences.sharedPrefsReload = true
     }

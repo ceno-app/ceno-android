@@ -162,6 +162,6 @@ class WebsiteSourceSettingsFragment : PreferenceFragmentCompat() {
     private fun getActionBar() = (activity as AppCompatActivity).supportActionBar!!
 
     companion object {
-        private const val TAG = "PrivacySettingsFragment"
+        private const val TAG = "WebsiteSourceSettingsFragment"
     }
 }

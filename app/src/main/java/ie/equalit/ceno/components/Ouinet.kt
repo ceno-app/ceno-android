@@ -67,7 +67,7 @@ class Ouinet(
             .setDisableOriginAccess(!CenoSettings.isOriginAccessEnabled(context))
             .setDisableInjectorAccess(!CenoSettings.isInjectorAccessEnabled(context))
             .setDisableProxyAccess(!CenoSettings.isProxyAccessEnabled(context))
-            .setDropSavedOpts(true)
+            .setDropSavedOpts(false)
 
         if (BuildConfig.METRICS_SERVERS.isNotEmpty()) {
             val metricsPubKey =
