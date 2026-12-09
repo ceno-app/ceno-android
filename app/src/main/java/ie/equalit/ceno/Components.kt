@@ -38,6 +38,7 @@ class Components(
 
     val utils by lazy {
         Utilities(
+            core.store,
             useCases.searchUseCases,
             useCases.tabsUseCases,
             applicationScope
