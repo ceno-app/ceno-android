@@ -1,0 +1,6 @@
+### Změněno
+
+- Aktualizace Android-Components na 159.0.1
+- Aktualizace cacert.pem balíčkem vytvořeným 5. listopadu 2026 ve 04:12:01 GMT
+- Přidání nativních ladicích symbolů do balíčku Androidu
+- Aktualizace uBlock Origin na 1.75.4
