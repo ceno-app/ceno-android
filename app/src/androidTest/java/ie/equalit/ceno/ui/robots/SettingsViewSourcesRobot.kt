@@ -40,6 +40,14 @@ class SettingsViewSourcesRobot {
         websiteCheckbox().assertIsChecked(value)
     }
 
+    fun verifyPrivatelyCheckboxValue(value: Boolean) {
+        privatelyCheckbox().assertIsChecked(value)
+    }
+
+    fun verifyPubliclyCheckboxValue(value: Boolean) {
+        publiclyCheckbox().assertIsChecked(value)
+    }
+
     fun toggleWebsiteCheckbox(value: Boolean) {
         websiteCheckbox().perform(setChecked(value))
     }

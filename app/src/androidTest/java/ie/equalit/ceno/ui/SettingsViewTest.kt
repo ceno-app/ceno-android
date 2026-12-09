@@ -553,6 +553,14 @@ class SettingsViewTest {
             verifyWebsiteCheckboxValue(true)
             toggleWebsiteCheckbox(false)
             verifyWebsiteCheckboxValue(false)
+
+            verifyPrivatelyCheckboxValue(true)
+            togglePrivatelyCheckbox(false)
+            verifyPrivatelyCheckboxValue(false)
+
+            verifyPubliclyCheckboxValue(true)
+            togglePubliclyCheckbox(false)
+            verifyPubliclyCheckboxValue(false)
         }.goBack {
         }.goBack {
         }
@@ -579,6 +587,8 @@ class SettingsViewTest {
             verifyWebsiteCheckbox()
             verifyWebsiteSummary()
             verifyWebsiteCheckboxValue(false)
+            verifyPrivatelyCheckboxValue(false)
+            verifyPubliclyCheckboxValue(false)
         }
     }
 }
