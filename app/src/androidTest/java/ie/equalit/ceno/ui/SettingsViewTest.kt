@@ -95,6 +95,9 @@ class SettingsViewTest {
                 verifyChangeLanguageButton()
 
                 clickDownRecyclerView(1)
+                verifyPermissionButton()
+                /*
+                // TODO - permissions settings moved to compose submenu, write new test for this
                 verifyPermissionHeading()
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                     clickDownRecyclerView(1)
@@ -110,6 +113,7 @@ class SettingsViewTest {
 
                 clickDownRecyclerView(1)
                 verifyWarnOpeningUrlsFromApps()
+                 */
 
                 clickDownRecyclerView(2)
                 verifyDataHeading()
@@ -183,14 +187,8 @@ class SettingsViewTest {
                 verifyDeleteBrowsingData()
                 verifyChangeLanguageButton()
 
-                scrollToText("Open links in apps")
-                verifyPermissionHeading()
-                verifyAllowNotification()
-                verifyDisableBatteryOptimization()
-
                 scrollToText("Local cache")
-                verifyOpenLinksInApps()
-                verifyWarnOpeningUrlsFromApps()
+                verifyPermissionButton()
 
                 scrollToText("Website sources")
                 verifyDataHeading()
