@@ -91,7 +91,7 @@ class SettingsViewRobot {
     fun verifyAboutEqualitieButton(): ViewInteraction = assertAboutEqualitieButton()
     fun verifySettingsRecyclerViewToExist() = waitForSettingsRecyclerViewToExist()
     fun verifyChangeLanguageButton(): ViewInteraction = assertChangeLanguageButton()
-    fun verifyPermissionHeading(): ViewInteraction = assertPermissionsHeading()
+    fun verifyPermissionButton(): ViewInteraction = assertPermissionsButton()
     fun verifyAllowNotification(): Unit = assertAllowNotificationButton()
     fun verifyWarnOpeningUrlsFromApps(): ViewInteraction = assertWarnOpeningUrlsFromApps()
 
@@ -342,7 +342,7 @@ private fun cenoVersionDisplay() = onView(withText(R.string.preferences_about_ce
 private fun geckoviewVersionDisplay() = onView(withText(R.string.preferences_about_geckoview))
 private fun ouinetVersionDisplay() = onView(withText(R.string.preferences_about_ouinet))
 private fun changeLanguageButton() = onView(withText(R.string.preferences_change_language))
-private fun permissionsHeading() = onView(withText(R.string.ceno_permissions_category))
+private fun permissionsButton() = onView(withText(R.string.ceno_permissions_category))
 private fun warnOpeningUrlsFromAppsToggle() =
     onView(withText(R.string.preferences_verify_external_url))
 
@@ -405,7 +405,7 @@ private fun assertBackgroundMetricsButton() = backgroundMetricsButton()
 private fun assertDataHeading() = dataHeading()
     .check(matches(withEffectiveVisibility(ViewMatchers.Visibility.VISIBLE)))
 
-private fun assertPermissionsHeading() = permissionsHeading()
+private fun assertPermissionsButton() = permissionsButton()
     .check(matches(withEffectiveVisibility(ViewMatchers.Visibility.VISIBLE)))
 
 private fun assertLocalCacheDisplay() = localCacheDisplay()

@@ -31,7 +31,6 @@ data class OuinetStatus(
     val distributed_cache: Boolean,
     val external_udp_endpoints: Array<String>? = null,
     val injector_access: Boolean,
-    val is_upnp_active: String,
     val local_cache_size: Long? = null,
     val bridge_announcement: Boolean,
     val local_udp_endpoints: Array<String>? = null,
@@ -47,8 +46,7 @@ data class OuinetStatus(
     val public_udp_endpoints: Array<String>? = null,
     val state: String,
     val udp_world_reachable: String? = null,
-    val current_metrics_record_id: String,
-    val doh_enabled: Boolean,
+    val current_metrics_record_id: String? = null,
     val dns_protocols: MutableSet<String>? = null,
     val injector_peers_n: Int,
     val injector_ready: Boolean,
@@ -148,37 +146,31 @@ object CenoSettings {
             }
     }
 
-    private fun setCenoSourcesOrigin(context: Context, value: Boolean) {
-        val key = context.getString(R.string.pref_key_ceno_sources_origin)
-        PreferenceManager.getDefaultSharedPreferences(context)
-            .edit {
-                putBoolean(key, value)
-            }
-    }
-
-    private fun setCenoSourcesPrivate(context: Context, value: Boolean) {
-        val key = context.getString(R.string.pref_key_ceno_sources_private)
-        PreferenceManager.getDefaultSharedPreferences(context)
-            .edit {
-                putBoolean(key, value)
-            }
-    }
-
-    private fun setCenoSourcesPublic(context: Context, value: Boolean) {
-        val key = context.getString(R.string.pref_key_ceno_sources_public)
-        PreferenceManager.getDefaultSharedPreferences(context)
-            .edit {
-                putBoolean(key, value)
-            }
-    }
-
     private fun setCenoSourcesShared(context: Context, value: Boolean) {
         val key = context.getString(R.string.pref_key_ceno_sources_shared)
         PreferenceManager.getDefaultSharedPreferences(context)
-            .edit {
+            .edit(commit = true) {
                 putBoolean(key, value)
             }
     }
+
+    fun isOriginAccessEnabled(context: Context) =
+        PreferenceManager.getDefaultSharedPreferences(context)
+            .getBoolean(
+                context.getString(R.string.pref_key_ceno_sources_origin), true
+            )
+
+    fun isProxyAccessEnabled(context: Context) =
+        PreferenceManager.getDefaultSharedPreferences(context)
+            .getBoolean(
+                context.getString(R.string.pref_key_ceno_sources_private), true
+            )
+
+    fun isInjectorAccessEnabled(context: Context) =
+        PreferenceManager.getDefaultSharedPreferences(context)
+            .getBoolean(
+                context.getString(R.string.pref_key_ceno_sources_public), true
+            )
 
     fun getCenoCacheSize(context: Context): String? =
         PreferenceManager.getDefaultSharedPreferences(context)
@@ -276,13 +268,12 @@ object CenoSettings {
             }
     }
 
-    fun getLocalBTSources(context: Context): List<String>? {
+    fun getLocalBTSources(context: Context): Set<String>? {
         val sources = PreferenceManager.getDefaultSharedPreferences(context)
             .getString(
                 context.getString(R.string.pref_key_ouinet_extra_bittorrent_bootstraps), null
             ) ?: return null
-
-        return sources.split(" ")
+        return sources.split(" ").toSet()
     }
 
     fun setExtraBitTorrentBootstrap(context: Context, texts: Array<String>?) {
@@ -435,6 +426,18 @@ object CenoSettings {
                 context.getString(R.string.pref_key_ouinet_proxy_endpoint), null
             )
 
+    fun getCacheType(context: Context): String? =
+        PreferenceManager.getDefaultSharedPreferences(context)
+            .getString(
+                context.getString(R.string.pref_key_ouinet_cache_type), BuildConfig.CACHE_TYPE
+            )
+
+    fun isOuinetExperimentalEnabled(context: Context): Boolean =
+        PreferenceManager.getDefaultSharedPreferences(context)
+            .getBoolean(
+                context.getString(R.string.pref_key_ouinet_experimental), false
+            )
+
     suspend fun webClientRequest(context: Context, request: Request): String? {
         var responseBody: String? = null
         var tries = 0
@@ -443,7 +446,10 @@ object CenoSettings {
             try {
                 context.components.core.client.fetch(request)
                     .use { response ->
-                        if (response.status == 200) {
+                        if (response.status == 200 || response.status == 302) {
+                            // Accept 200 or 302 as a successful response
+                            // this is a workaround for frontend sending redirects to api requests
+                            // eventually should handle redirects properly
                             Logger.debug("webClientRequest succeeded try $tries")
                             Logger.debug("Response header: ${response.headers}")
                             responseBody = response.body.string()
@@ -468,22 +474,18 @@ object CenoSettings {
         val status = context.components.json.decodeFromString<OuinetStatus>(responseBody)
         Logger.debug("Response body: $status")
         setOuinetState(context, status.state)
-        setCenoSourcesOrigin(context, status.origin_access)
-        setCenoSourcesPrivate(context, status.proxy_access)
-        setCenoSourcesPublic(context, status.injector_access)
         setCenoSourcesShared(context, status.distributed_cache)
-        setCenoCacheSize(context, bytesToString(status.local_cache_size!!))
+        status.local_cache_size?.let {
+            setCenoCacheSize(context, bytesToString(status.local_cache_size))
+        }
         setOuinetVersion(context, status.ouinet_version)
         setOuinetBuildId(context, status.ouinet_build_id)
         setOuinetProtocol(context, status.ouinet_protocol)
-        setCenoEnableLog(context, status.logfile)
         setReachabilityStatus(context, status.udp_world_reachable)
         setLocalUdpEndpoint(context, status.local_udp_endpoints)
         setExternalUdpEndpoint(context, status.external_udp_endpoints)
         setPublicUdpEndpoint(context, status.public_udp_endpoints)
-        setExtraBitTorrentBootstrap(context, status.bt_extra_bootstraps)
-        setUpnpStatus(context, status.is_upnp_active)
-        currentMetricsRecordId = status.current_metrics_record_id
+        currentMetricsRecordId = status.current_metrics_record_id ?: ""
         if (shouldRefresh) context.components.cenoPreferences.sharedPrefsReload = true
     }
 
@@ -523,7 +525,8 @@ object CenoSettings {
                     url = request,
                     headers = MutableHeaders(
                         "X-Ouinet-Front-End-Token" to context.components.ouinet.metricsFrontendToken,
-                    )
+                    ),
+                    redirect = Request.Redirect.MANUAL,
                 )
             ).let { response ->
 
@@ -536,7 +539,7 @@ object CenoSettings {
                                 try {
                                     currentMetricsRecordId = context.components.json
                                         .decodeFromString<OuinetStatus>(response)
-                                        .current_metrics_record_id
+                                        .current_metrics_record_id ?: ""
                                 } catch (e: JsonParseException) {
                                     Logger.error("Error decoding ouinet status for metrics: $e")
                                     return@launch

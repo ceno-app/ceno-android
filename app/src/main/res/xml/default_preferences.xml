@@ -33,6 +33,15 @@
     <androidx.preference.CheckBoxPreference
         android:key="@string/pref_key_ceno_sources_origin"
         android:defaultValue="true" />
+    <androidx.preference.CheckBoxPreference
+        android:key="@string/pref_key_ceno_sources_private"
+        android:defaultValue="true" />
+    <androidx.preference.CheckBoxPreference
+        android:key="@string/pref_key_ceno_sources_public"
+        android:defaultValue="true" />
+    <androidx.preference.CheckBoxPreference
+        android:key="@string/pref_key_ceno_sources_shared"
+        android:defaultValue="true" />
     <androidx.preference.SwitchPreferenceCompat
         android:key="@string/pref_key_ceno_enable_log"
         android:defaultValue="false" />
@@ -43,9 +52,6 @@
         android:key="@string/pref_key_show_developer_tools"
         android:defaultValue="false" />
     <androidx.preference.SwitchPreferenceCompat
-        android:key="@string/pref_key_doh_enabled"
-        android:defaultValue="true" />
-    <androidx.preference.SwitchPreferenceCompat
         android:key="@string/pref_key_secure_screen"
         android:defaultValue="true" />
     <androidx.preference.SwitchPreferenceCompat
@@ -53,5 +59,8 @@
         android:defaultValue="true" />
     <androidx.preference.SwitchPreferenceCompat
         android:key="@string/pref_key_allow_crash_reporting"
+        android:defaultValue="false" />
+    <androidx.preference.SwitchPreferenceCompat
+        android:key="@string/pref_key_ouinet_experimental"
         android:defaultValue="false" />
 </PreferenceScreen>

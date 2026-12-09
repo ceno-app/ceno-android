@@ -130,7 +130,11 @@ class Core(
                     applicationScope = applicationScope,
                 ),
                 SearchMiddleware(context),
-                RecordingDevicesMiddleware(context, context.components.notificationsDelegate),
+                RecordingDevicesMiddleware(
+                    context,
+                    context.components.notificationsDelegate,
+                    applicationScope
+                ),
                 SaveToPDFMiddleware()
             ) + EngineMiddleware.create(engine),
         ).apply {
@@ -194,7 +198,10 @@ class Core(
      */
     val geckoSitePermissionsStorage by lazy {
         val geckoRuntime = EngineProvider.getOrCreateRuntime(context)
-        GeckoSitePermissionsStorage(geckoRuntime, OnDiskSitePermissionsStorage(context))
+        GeckoSitePermissionsStorage(
+            geckoRuntime,
+            OnDiskSitePermissionsStorage(context, coroutineScope = applicationScope)
+        )
     }
 
     /**
@@ -211,7 +218,7 @@ class Core(
         DefaultAddonUpdater(
             context,
             Frequency(1, TimeUnit.DAYS),
-            notificationsDelegate = context.components.notificationsDelegate,
+            store = store,
         )
     }
 

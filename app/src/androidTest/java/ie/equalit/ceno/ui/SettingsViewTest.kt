@@ -95,6 +95,9 @@ class SettingsViewTest {
                 verifyChangeLanguageButton()
 
                 clickDownRecyclerView(1)
+                verifyPermissionButton()
+                /*
+                // TODO - permissions settings moved to compose submenu, write new test for this
                 verifyPermissionHeading()
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                     clickDownRecyclerView(1)
@@ -110,6 +113,7 @@ class SettingsViewTest {
 
                 clickDownRecyclerView(1)
                 verifyWarnOpeningUrlsFromApps()
+                 */
 
                 clickDownRecyclerView(2)
                 verifyDataHeading()
@@ -183,14 +187,8 @@ class SettingsViewTest {
                 verifyDeleteBrowsingData()
                 verifyChangeLanguageButton()
 
-                scrollToText("Open links in apps")
-                verifyPermissionHeading()
-                verifyAllowNotification()
-                verifyDisableBatteryOptimization()
-
                 scrollToText("Local cache")
-                verifyOpenLinksInApps()
-                verifyWarnOpeningUrlsFromApps()
+                verifyPermissionButton()
 
                 scrollToText("Website sources")
                 verifyDataHeading()
@@ -411,6 +409,8 @@ class SettingsViewTest {
     @SdkSuppress(minSdkVersion = 28, maxSdkVersion = 33)
     @Test
     fun enableLogFileTest() {
+        // Logging is enabled by default in debug builds, so disable first
+        disableLogFileTest()
         navigationToolbar {
         }.openThreeDotMenu {
             verifyOpenSettingsExists()
@@ -436,7 +436,6 @@ class SettingsViewTest {
     @SdkSuppress(minSdkVersion = 28, maxSdkVersion = 33)
     @Test
     fun disableLogFileTest() {
-        enableLogFileTest()
         navigationToolbar {
         }.openThreeDotMenu {
             verifyOpenSettingsExists()
@@ -470,17 +469,6 @@ class SettingsViewTest {
         }.openThreeDotMenu {
             verifyOpenSettingsExists()
         }
-            .openSettings {
-                Thread.sleep(5000)
-                clickDownRecyclerView(21)
-                Thread.sleep(5000)
-                verifyEnableLogFile()
-                clickEnableLogFile()
-            }
-            .goBack {
-            }
-            .openThreeDotMenu {
-            }
             .openSettings {
                 Thread.sleep(2000)
                 verifyBridgeModeToggle()
@@ -542,5 +530,63 @@ class SettingsViewTest {
                 verifyCrashReportingButton()
                 verifyMetricsButton()
             }
+    }
+
+    @Test
+    fun sourceToggleRelaunchTest() {
+        // Toggle website source off
+        navigationToolbar {
+        }.openThreeDotMenu {
+        }.openSettings {
+            Thread.sleep(5000)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA) {
+                scrollToText("Website sources")
+            } else {
+                clickDownRecyclerView(16)
+            }
+            Thread.sleep(5000)
+        }.openSettingsViewSources {
+            verifyWebsiteCheckbox()
+            verifyWebsiteSummary()
+            verifyWebsiteCheckboxValue(true)
+            toggleWebsiteCheckbox(false)
+            verifyWebsiteCheckboxValue(false)
+
+            verifyPrivatelyCheckboxValue(true)
+            togglePrivatelyCheckbox(false)
+            verifyPrivatelyCheckboxValue(false)
+
+            verifyPubliclyCheckboxValue(true)
+            togglePubliclyCheckbox(false)
+            verifyPubliclyCheckboxValue(false)
+        }.goBack {
+        }.goBack {
+        }
+
+        // Relaunch application
+        browserActivityTestRule.restart()
+        onboarding {
+        }.skipOnboardingIfNeeded()
+        standby {
+        }.waitForStandbyIfNeeded()
+
+        // Check that website source toggle persists
+        navigationToolbar {
+        }.openThreeDotMenu {
+        }.openSettings {
+            Thread.sleep(5000)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA) {
+                scrollToText("Website sources")
+            } else {
+                clickDownRecyclerView(16)
+            }
+            Thread.sleep(5000)
+        }.openSettingsViewSources {
+            verifyWebsiteCheckbox()
+            verifyWebsiteSummary()
+            verifyWebsiteCheckboxValue(false)
+            verifyPrivatelyCheckboxValue(false)
+            verifyPubliclyCheckboxValue(false)
+        }
     }
 }
