@@ -23,6 +23,7 @@ import androidx.annotation.CallSuper
 import androidx.appcompat.app.AppCompatActivity
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.content.ContextCompat
+import androidx.core.net.toUri
 import androidx.core.view.isGone
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -64,6 +65,7 @@ import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import mozilla.appservices.places.BookmarkRoot
+import mozilla.appservices.places.Url
 import mozilla.appservices.places.uniffi.PlacesApiException
 import mozilla.components.browser.state.selector.selectedTab
 import mozilla.components.browser.state.state.TabSessionState
@@ -796,14 +798,14 @@ abstract class BaseBrowserFragment : Fragment(), UserInteractionHandler {
                     // set sources progress bar
                     val response = JSONObject(message)
 
-                    if (
-                        response.has("showCustomErrorPage") &&
-                        response.getBoolean("showCustomErrorPage") &&
-                        tab.content.title == getString(R.string.error_page_title) &&
-                        response.has("html")
-                    ) {
+                    if (tab.content.title == getString(R.string.error_page_title) && response.has("html")) {
                         if (checkIsErrorPage(tab, response.getString("html"))) {
-                            findNavController().navigate(R.id.action_global_browser_error_page)
+                            findNavController().navigate(
+                                R.id.action_global_browser_error_page,
+                                Bundle().apply {
+                                    putString("site", tab.content.url.toUri().host)
+                                }
+                            )
                         }
                     } else {
                         val extTabUrl = if (response.has(URL)) response.getString(URL)
@@ -1089,7 +1091,8 @@ abstract class BaseBrowserFragment : Fragment(), UserInteractionHandler {
 
     private fun checkIsErrorPage(
         tab: TabSessionState,
-        rawDom: String
+        rawDom: String,
+        reloadOnly: Boolean = false
     ) : Boolean {
         if (!tab.content.securityInfo.isSecure)
             return false
@@ -1104,6 +1107,8 @@ abstract class BaseBrowserFragment : Fragment(), UserInteractionHandler {
             tabCert.checkValidity()
             tabCert.verify(trusted.publicKey)
         } catch (e: Exception) { return false }
+
+        if (reloadOnly) return true
 
         val dom = rawDom.split("\n").also {
             if (it.size < 2 ) return false

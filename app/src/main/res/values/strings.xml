@@ -573,4 +573,7 @@
     <string name="unhide_telegram_channel">Unhide</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="didn_t_open">%1$s didn\'t open</string>
+    <string name="it_may_be_blocked_where_you_are_ceno_can_try_to_reach_it_for_you_through_the_ceno_network">It may be blocked where you are, CENO can try to reach it for you through the CENO network.</string>
+    <string name="try_again_now">Try again now</string>
 </resources>
