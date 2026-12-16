@@ -33,10 +33,8 @@ class OuinetViewModel : ViewModel() {
                 }
                 context.components.ouinet.background.start {
                     viewModelScope.launch(Dispatchers.Default) {
-                        while (context.components.ouinet.background.getState() == "Degraded" ||
-                            context.components.ouinet.background.getState() == "Stopping"
-                        ) {
-                            if (refreshCount >= 30) {
+                        while (context.components.ouinet.background.getState() != "Started" ) {
+                            if (refreshCount >= 40) {
                                 return@launch
                             }
                             delay(1.seconds)

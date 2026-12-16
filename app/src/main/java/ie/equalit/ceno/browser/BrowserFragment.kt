@@ -12,6 +12,7 @@ import androidx.core.content.res.ResourcesCompat
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import ie.equalit.ceno.R
+import ie.equalit.ceno.ext.components
 import ie.equalit.ceno.ext.requireComponents
 import ie.equalit.ceno.settings.Settings
 import ie.equalit.ceno.tooltip.CenoTooltip
@@ -61,6 +62,27 @@ class BrowserFragment : BaseBrowserFragment(), UserInteractionHandler {
                 requireComponents.useCases.sessionUseCases.goBack.invoke()
             } else {
                 findNavController().popBackStack()
+            }
+        }
+
+
+        requireContext().components.core.store.state.selectedTab?.let { selectedTab ->
+            if (
+                selectedTab.content.title == getString(R.string.error_page_title) &&
+                settingsViewModel.isTabSessionErrorPage(
+                    requireContext(),
+                    selectedTab.id,
+                    selectedTab.content.url
+                ) &&
+                arguments?.getBoolean("render") == null
+            ) {
+                findNavController().navigate(
+                    R.id.action_global_browser_error_page,
+                    Bundle().apply {
+                        putString("site", selectedTab.content.url)
+                        putBoolean("rendered", true)
+                    }
+                )
             }
         }
     }

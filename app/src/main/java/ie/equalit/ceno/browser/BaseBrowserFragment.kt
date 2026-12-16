@@ -698,23 +698,6 @@ abstract class BaseBrowserFragment : Fragment(), UserInteractionHandler {
     private fun handleTabSelected(selectedTab: TabSessionState) {
         if (!this.isRemoving) {
             updateThemeForSession(selectedTab)
-            if (
-                selectedTab.content.title == getString(R.string.error_page_title) &&
-                settingsViewModel.isTabSessionErrorPage(
-                    requireContext(),
-                    selectedTab.id,
-                    selectedTab.content.url
-                ) &&
-                arguments?.getBoolean("render") == null
-            ) {
-                findNavController().navigate(
-                    R.id.action_global_browser_error_page,
-                    Bundle().apply {
-                        putString("site", selectedTab.content.url)
-                        putBoolean("rendered", true)
-                    }
-                )
-            }
         }
     }
 
