@@ -1,7 +1,6 @@
 package ie.equalit.ceno.ui.viewModels
 
 import android.content.Context
-import androidx.core.content.ContentProviderCompat.requireContext
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import ie.equalit.ceno.ext.components
@@ -10,11 +9,10 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import mozilla.components.browser.state.selector.selectedTab
 import kotlin.time.Duration.Companion.seconds
 
-class OuinetViewModel: ViewModel() {
+class OuinetViewModel : ViewModel() {
 
     private val _restartStateLoading = MutableStateFlow(false)
     val restartStateLoading = _restartStateLoading.asStateFlow()

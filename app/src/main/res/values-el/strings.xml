@@ -157,7 +157,6 @@
     <string name="developer_tools_enabled">Ενεργοποιημένα εργαλεία προγραμματιστή</string>
     <string name="developer_tools_disabled">Απενεργοποιημένα εργαλεία προγραμματιστή</string>
     <string name="start_tooltip_description">Ξεκλειδώστε τις πλήρες δυνατότητες του Ceno – Κάντε μια ξενάγηση για να ανακαλύψετε τις βασικές λειτουργίες και επιτρέψτε την κοινή χρήση του διαδικτύου ακόμα και όταν η εφαρμογή βρίσκεται στο παρασκήνιο.</string>
-    <string name="error_page_header">Ουπς! Αποτυχία φόρτωσης ιστοσελίδας.</string>
     <string name="clean_insights_header">Βοηθήστε μας να βελτιώσουμε το Ceno!</string>
     <string name="device_type">Τύπος συσκευής</string>
     <string name="standby_restarting_text" tools:ignore="UnusedResources">Επανεκκίνηση…</string>

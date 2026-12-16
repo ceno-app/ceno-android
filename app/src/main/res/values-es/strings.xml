@@ -276,9 +276,6 @@
     <string name="share_save_to_pdf">Guardar como PDF</string>
     <string name="content_description_close_button">Cerrar</string>
     <string name="browser_menu_disable_reader_view">Ocultar la vista del lector</string>
-    <string name="error_page_header">¡Ups! No se ha podido cargar la página web.</string>
-    <string name="error_page_learn_more">Más información</string>
-    <string name="error_page_learn_more_header">Debe asegurarse de que se cumplen los siguientes requisitos para que Ceno funcione</string>
     <plurals name="preferences_ceno_groups_count_subtitle">
         <item quantity="one">%d lugar</item>
         <item quantity="many">%d lugares</item>
@@ -286,10 +283,6 @@
     </plurals>
     <string name="error_page_title">Página de error</string>
     <string name="browser_menu_enable_reader_view">Mostrar la vista del lector</string>
-    <string name="error_page_sub_header">Esto significa que Ceno intentó todos los mecanismos disponibles para acceder al contenido, pero ninguno de ellos tuvo éxito:</string>
-    <string name="error_page_learn_more_1">Está ejecutando una versión reciente del navegador Ceno. Es posible que las versiones anteriores no puedan comunicarse con inyectores más nuevos o con otros clientes. Revise la página de <a href="https://play.google.com/store/apps/details?id=ie.equalit.ceno">descargas</a> para obtener la última versión.</string>
-    <string name="error_page_learn_more_2">Todos los mecanismos de acceso disponibles en la Configuración están activados. De otra forma, Ceno no podrá sortear algunos problemas de conectividad al acceder a los contenidos.</string>
-    <string name="error_page_learn_more_3">Su dispositivo tiene una conexión a red, es decir, su navegador web normal es capaz de abrir algunas páginas web. Ceno y Ouinet no pueden funcionar cuando toda conectividad a red está suspendida.</string>
     <string name="preferences_clear_behavior_option_1">Inmediato</string>
     <string name="preferences_clear_behavior_option_2">Borrar solo la caché de Ceno</string>
     <string name="preferences_clear_behavior_option_3">Borrar los datos de la aplicación y la caché de Ceno</string>

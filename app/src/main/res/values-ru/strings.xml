@@ -297,20 +297,13 @@
         <item quantity="other">%d сайтов</item>
     </plurals>
     <string name="browser_menu_enable_reader_view">Показать режим чтения</string>
-    <string name="error_page_learn_more_1">Ваша версия Ceno Browser устарела. Предыдущие версии могут не поддерживать работу новых инжекторов и других клиентов. Зайдите на <a href="https://play.google.com/store/apps/details?id=ie.equalit.ceno">Download page</a> чтобы скачать последнюю версию.</string>
-    <string name="error_page_learn_more_2">Все механизмы доступа в Настройках включены. Иначе Ceno не сможет обойти некоторые проблемы связности при попытке доступа к контенту.</string>
-    <string name="error_page_learn_more_3">У вашего устройства рабочее подключение к сети, ваш обычный веб-браузер может открыть некоторые сайты. Ceno и Ouinet не смогут работать если вся сетевая связность отсутствует.</string>
     <string name="content_description_close_button">Закрыть</string>
     <string name="shutdown_message_two">Закрываем браузер</string>
     <string name="title_success">Режим включён</string>
     <string name="thank_you_bridge_mode_enabled">Теперь ты помогаешь другим пользователям получать доступ к информации. Спасибо тебе за поддержку!</string>
     <string name="shutdown_message_one">Удаляем данные приложения и кеш</string>
     <string name="browser_menu_disable_reader_view">Скрыть режим чтения</string>
-    <string name="error_page_learn_more_header">Убедитесь что требования необходимые Ceno для работы выполнены</string>
     <string name="error_page_title">Страница ошибки</string>
-    <string name="error_page_header">Ой! Не удалось загрузить страницу.</string>
-    <string name="error_page_sub_header">Это значит что Ceno попытался использовать все доступные механизмы чтобы загрузить контент, но ни один не сработал:</string>
-    <string name="error_page_learn_more">Узнать больше</string>
     <string name="preferences_clear_behavior_option_1">Промпт</string>
     <string name="preferences_clear_behavior_option_2">Очистить кеш, сохранив настройки и куки</string>
     <string name="website_button_link">https://ceno.app/ru/</string>

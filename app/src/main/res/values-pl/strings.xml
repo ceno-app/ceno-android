@@ -310,12 +310,8 @@
         <item quantity="many">%d stron</item>
         <item quantity="other">%d stron</item>
     </plurals>
-    <string name="error_page_learn_more">Dowiedz się więcej</string>
-    <string name="error_page_learn_more_1">Używasz najnowszej wersji przeglądarki Ceno. Przestarzałe wersje mogę nie być w stanie komunikować się z nowszymi wtryskiwaczami lub innymi klientami. Sprawdź <a href="https://play.google.com/store/apps/details?id=ie.equalit.ceno">stronę pobierania</a> aby znaleźć najnowszą wersję.</string>
     <string name="confirm_groups_file_download_desc">Plik .txt zostanie zapisany w pamięci urządzenia.</string>
     <string name="error_page_title">Strona błędu</string>
-    <string name="error_page_header">Ups! Nie udało się wczytać strony internetowej.</string>
-    <string name="error_page_sub_header">To oznacza, że Ceno próbowało wszystkich możliwych mechanizmów aby uzyskać dostęp do treści, ale żaden nie zadziałał:</string>
     <string name="thank_you_bridge_mode_enabled">Dziękujemy za pozostanie mostem i powiększenie sieci Ceno!</string>
     <string name="preferences_theme_option_3">Ustawione przez Oszczędzanie Baterii</string>
     <string name="preferences_change_language">Zmień język</string>
@@ -332,13 +328,10 @@
     <string name="change_language">Zmień język</string>
     <string name="top_sites_title">Skróty</string>
     <string name="update">Aktualizuj</string>
-    <string name="error_page_learn_more_header">Upewnij się, że wymienione wymagania są spełnione by Ceno mogło działać</string>
-    <string name="error_page_learn_more_2">Wszystkie dostępy do mechanizmów w Ustawieniach są włączone. W przeciwnym razie Ceno nie będzie w stanie uniknąć niektórych problemów z połączeniem podczas pobierania zawartości.</string>
     <string name="start_tooltip_description">Odkryj pełen potencjał Ceno — skorzystaj z przewodnika, aby odkryć najważniejsze funkcje, i przyznaj uprawnienia, które ułatwią udostępnianie sieci nawet wtedy, gdy aplikacja działa w tle.</string>
     <string name="tooltip_sources_description">Łatwo sprawdź skąd zawartość strony jest pobierana - bezpośrednio ze strony, poprzez sieć Ceno lub z pamięci podręcznej Ceno</string>
     <string name="about_content_para_2">CENO Browser jest tworzona przez eQualitie - kanadyjską organizację non-profit, która tworzy zdecentralizowane usługi Internetowe by wspierać bardziej równą sieć. Produkty eQualitie są open source, zaprawione w boju i tworzone w duchu naszych zasad. Codziennie, umożliwiają zrzeszanie się milionom ludzi.</string>
     <string name="enable_debug_logs">Włącz logi debugowania</string>
-    <string name="error_page_learn_more_3">Twoje urządzenie ma działające połączenie z siecią, tj. Twoja zwykła przeglądarka internetowa może otwierać niektóre witryny. Ceno i Ouinet nie mogą działać, gdy wszystkie połączenia sieciowe są wyłączone.</string>
     <string name="privacy_policy_url">https://ceno.app/privacy-policy/</string>
     <plurals name="developer_tools_enable_alert">
         <item quantity="one">Jesteś o %d kliknięcie od włączenia narzędzi dla dewelopera</item>

@@ -311,10 +311,6 @@
     <string name="browser_menu_enable_reader_view">Olvasói nézet megjelenítése</string>
     <string name="browser_menu_disable_reader_view">Olvasói nézet elrejtése</string>
     <string name="error_page_title">Hiba oldal</string>
-    <string name="error_page_header">Hoppá! Nem sikerült az oldal betöltése.</string>
-    <string name="error_page_sub_header">Ez azt jelenti, hogy a Ceno megpróbálta az összes lehetséges módon elérni a weboldalt, de egyik sem sikerült:</string>
-    <string name="error_page_learn_more">Tudjon meg többet</string>
-    <string name="error_page_learn_more_header">Bizonyosodjon meg róla, hogy teljesülnek az alábbi követelmények ahhoz, hogy a Ceno működjön</string>
     <string name="enable_debug_logs">Engedélyezze a debug logokat</string>
     <string name="bridge_mode_category">Bejelentés áthidalóknak</string>
     <string name="preferences_toolbar_position">Rakja a képernyő tetejére</string>

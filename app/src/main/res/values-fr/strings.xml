@@ -298,11 +298,6 @@
     <string name="browser_menu_enable_reader_view">Afficher la vue lecteur</string>
     <string name="error_page_title">Page d\'erreur</string>
     <string name="browser_menu_disable_reader_view">Cacher la vue lecteur</string>
-    <string name="error_page_learn_more_2">Tous les mécanismes d\'accès dans les paramètres sont activés. Sinon, Ceno ne pourra pas contourner certains problèmes de connectivité lors de l\'accès au contenu.</string>
-    <string name="error_page_learn_more_header">Vous devez vous assurer que les exigences suivantes sont remplies pour que Ceno fonctionne</string>
-    <string name="error_page_learn_more">En savoir plus</string>
-    <string name="error_page_sub_header">Cela signifie que Ceno a essayé tous les mécanismes disponibles pour accéder au contenu, mais aucun n\'a réussi :</string>
-    <string name="error_page_header">Oups ! Échec du chargement de la page web.</string>
     <string name="preferences_clear_behavior_option_1">Invite</string>
     <string name="preferences_clear_behavior_option_2">Effacer uniquement le cache Ceno</string>
     <string name="preferences_clear_behavior_option_3">Effacer les données de l\'appli et le cache Ceno</string>
@@ -311,13 +306,11 @@
     <string name="preferences_theme_option_3">Défini par l\'économiseur de batterie</string>
     <string name="mozac_feature_downloads_dialog_download" tools:ignore="UnusedResources">Télécharger</string>
     <string name="ceno_sources_shared_by_ceno_cache">À partir du cache Ceno</string>
-    <string name="error_page_learn_more_1">Vous utilisez actuellement une version récente du navigateur Ceno. Les versions obsolètes pourraient ne pas être en mesure de communiquer avec les injecteurs plus récents ou avec les autres clients. Consultez la <a href="https://play.google.com/store/apps/details?id=ie.equalit.ceno">page de téléchargement</a> pour obtenir la dernière version.</string>
     <plurals name="preferences_ceno_groups_count_subtitle">
         <item quantity="one">%d site</item>
         <item quantity="many">%d sites</item>
         <item quantity="other">%d sites</item>
     </plurals>
-    <string name="error_page_learn_more_3">Votre appareil est connecté au réseau et votre navigateur Web standard peut ouvrir des sites Web. Ceno et Ouinet ne peuvent pas fonctionner sans connectivité réseau.</string>
     <string name="website_button_link">https://ceno.app/fr/</string>
     <string name="about_content_para_2">Ceno Browser est un projet d\'eQualitie – une organisation canadienne à but non lucratif qui crée des services Internet décentralisés en soutien d\'un réseau plus égal et équitable. Les solutions d\'eQualitie sont open source, éprouvées et développées dans le respect de nos valeurs. Chaque jour, elles permettent la liberté d\'association pour des millions de personnes en ligne.</string>
     <string name="about_content_title">Partager le web!</string>

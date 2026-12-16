@@ -292,7 +292,6 @@
     <string name="enable_debug_logs">Debug-Protokolle aktivieren</string>
     <string name="eq_values_button_text">Werte</string>
     <string name="content_description_close_button">Schließen</string>
-    <string name="error_page_learn_more">Mehr erfahren</string>
     <plurals name="preferences_ceno_groups_count_subtitle">
         <item quantity="one">%d Seite</item>
         <item quantity="other">%d Seiten</item>
@@ -315,7 +314,6 @@
     <string name="eq_news_button_text">Neuigkeiten</string>
     <string name="browser_menu_disable_reader_view">Verstecke Lese-Ansicht</string>
     <string name="browser_menu_enable_reader_view">Zeige Lese-Ansicht</string>
-    <string name="error_page_header">Ups! Laden der Webseite fehlgeschlagen.</string>
     <string name="about_content_title">Teile das Internet!</string>
     <string name="ceno_permissions_category">Berechtigungen</string>
     <string name="support_button_text">Hilfe</string>
@@ -326,13 +324,10 @@
     <string name="clean_insights_maybe_later">NEIN, VIELEICHT SPÄTER</string>
     <string name="thank_you_for_feedback">Vielen Dank für Ihr Feedback!</string>
     <string name="submit">Absenden</string>
-    <string name="error_page_sub_header">Das bedeutet dass Ceno alle verfügbaren Methoden ausprobiert hat um auf den Inhalt zuzugreifen, aber keine davon erfolgreich war:</string>
-    <string name="error_page_learn_more_header">Sie sollten sicherstellen, dass die folgenden Anforderungen erfüllt sind, damit Ceno funktioniert</string>
     <string name="tooltip_toolbar_title">Los geht\'s!</string>
     <string name="tooltip_sources_description">Sehen Sie leicht, woher der Inhalt der Seite geladen wird – direkt von der Webseite, über das Ceno-Netzwerk oder aus dem Ceno-Cache</string>
     <string name="confirm_clear_cached_content">Cache leeren?</string>
     <string name="confirm_clear_cached_content_desc">Ihr Cache-Inhalt wird unverzüglich gelöscht</string>
-    <string name="error_page_learn_more_1">Sie benutzen eine aktuelle Version vom Ceno Browser. Veraltete Versionen können nicht mit neueren Injektoren oder anderen Clients kommunizieren. Besuchen Sie die <a href="https://play.google.com/store/apps/details?id=ie.equalit.ceno">Download-Seite</a> um die neueste Version zu finden.</string>
     <string name="preferences_announcement_source_summary">Wähle die Quelle für Startseiten-Announcements</string>
     <string name="developer_tools_disabled">Entwicklerwerkzeuge deaktiviert</string>
     <plurals name="developer_tools_enable_alert">
@@ -348,7 +343,6 @@
     </plurals>
     <string name="ceno_network_status_title">Ceno Netzwerkstatus</string>
     <string name="ceno_sources_shared_by_ceno_cache">Aus dem Ceno-Cache</string>
-    <string name="error_page_learn_more_2">Alle Zugriffsmechanismen in den Einstellungen sind aktiviert. Sonst kann Ceno einige Konnektivitätsprobleme beim Zugriff auf Inhalte nicht umgehen.</string>
     <string name="status_enabled">Aktiviert</string>
     <string name="status_disabled">Deaktiviert</string>
     <string name="select_language">Sprache wählen:</string>
@@ -368,7 +362,6 @@
     <string name="ceno_support_ticket_subject">Ceno Support-Ticket</string>
     <string name="about_content_para_1">Ceno ist der weltweit erste mobile Browser, der die aktuellen Methoden der Internet-Zensur umgeht. Sein Peer-to-Peer-Backbone ermöglicht es den Menschen in Regionen, in denen die Internetverbindung unterbrochen oder kompromittiert ist, trotzdem auf Internetseiten zuzugreifen und diese mit anderen zu teilen.</string>
     <string name="about_content_para_2">Der Ceno Browser ist ein Projekt von eQualitie – einer gemeinnützigen kanadischen Organisation, die dezentrale Internet-Dienste zur Unterstützung eines gleichwertigen und gerechten Netzwerks schafft. Die Software von eQualitie ist quelloffen, kampferprobt und im Hinblick auf unsere Werte entwickelt. Sie ermöglicht jeden Tag Millionen von Menschen online die Vereinigungsfreiheit.</string>
-    <string name="error_page_learn_more_3">Ihr Gerät hat eine funktionierende Internetverbindung, d.h. Ihr normaler Webbrowser ist in der Lage einige Webseiten zu öffnen. Ceno und Ouinet können nicht funktionieren, wenn alle Internetverbindung unterbrochen ist.</string>
     <string name="ceno_notification_confirm_description">Wollen Sie dass Ceno alle ihre Dateien löscht?</string>
     <string name="ceno_notification_title">Teilen zwischengespeicherter Tabs</string>
     <string name="ceno_sources_shared_by_local_cache">Aus dem Browser-Cache</string>

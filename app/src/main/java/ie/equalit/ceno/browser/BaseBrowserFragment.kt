@@ -23,7 +23,6 @@ import androidx.annotation.CallSuper
 import androidx.appcompat.app.AppCompatActivity
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.content.ContextCompat
-import androidx.core.net.toUri
 import androidx.core.view.isGone
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -65,7 +64,6 @@ import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import mozilla.appservices.places.BookmarkRoot
-import mozilla.appservices.places.Url
 import mozilla.appservices.places.uniffi.PlacesApiException
 import mozilla.components.browser.state.selector.selectedTab
 import mozilla.components.browser.state.state.TabSessionState
@@ -100,7 +98,6 @@ import mozilla.components.support.utils.DefaultDownloadFileUtils
 import org.json.JSONObject
 import org.mozilla.geckoview.WebExtension
 import java.io.File
-import java.security.MessageDigest
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
 
@@ -701,6 +698,23 @@ abstract class BaseBrowserFragment : Fragment(), UserInteractionHandler {
     private fun handleTabSelected(selectedTab: TabSessionState) {
         if (!this.isRemoving) {
             updateThemeForSession(selectedTab)
+            if (
+                selectedTab.content.title == getString(R.string.error_page_title) &&
+                settingsViewModel.isTabSessionErrorPage(
+                    requireContext(),
+                    selectedTab.id,
+                    selectedTab.content.url
+                ) &&
+                arguments?.getBoolean("render") == null
+            ) {
+                findNavController().navigate(
+                    R.id.action_global_browser_error_page,
+                    Bundle().apply {
+                        putString("site", selectedTab.content.url)
+                        putBoolean("rendered", true)
+                    }
+                )
+            }
         }
     }
 
@@ -798,122 +812,132 @@ abstract class BaseBrowserFragment : Fragment(), UserInteractionHandler {
                     // set sources progress bar
                     val response = JSONObject(message)
 
-                    if (tab.content.title == getString(R.string.error_page_title) && response.has("html")) {
-                        if (checkIsErrorPage(tab, response.getString("html"))) {
-                            findNavController().navigate(
-                                R.id.action_global_browser_error_page,
-                                Bundle().apply {
-                                    putString("site", tab.content.url.toUri().host)
-                                }
-                            )
-                        }
-                    } else {
-                        val extTabUrl = if (response.has(URL)) response.getString(URL)
-                            .withoutScheme() else "0"
-                        if (url == extTabUrl) {
-                            // Only update counts if the url included in the response matches the current tab url
-                            sourceCounts[url] = response
-                            requireContext().components.appStore.dispatch(
-                                AppAction.SourceCountsChange(
-                                    sourceCounts
-                                )
-                            )
-                        }
-                        sourceCounts[url]?.let { counts ->
-                            // update sources BottomSheet if the reference is not null
-                            webExtensionActionPopupPanel?.onCountsFetched(counts)
-
-                            val origin = if (counts.has(ORIGIN)) counts.getString(ORIGIN)
-                                .toFloat() else 0F
-                            val injector = if (counts.has(INJECTOR)) counts.getString(INJECTOR)
-                                .toFloat() else 0F
-                            val proxy = if (counts.has(PROXY)) counts.getString(PROXY)
-                                .toFloat() else 0F
-                            val distCache = if (counts.has(DIST_CACHE)) counts.getString(DIST_CACHE)
-                                .toFloat() else 0F
-
-                            if ((webPageLoadProgress == 100) || tab.content.fullScreen) {
-                                isFullyLoaded = true
-                                handler.removeCallbacksAndMessages(progressBarTrackerRunnable)
-                                handler.postDelayed(progressBarTrackerRunnable, HIDE_PROGRESS_BAR_DELAY)
-                            } else if (webPageLoadProgress < 100) {
-                                isFullyLoaded = false
-                                handler.removeCallbacksAndMessages(progressBarTrackerRunnable)
-                                binding.sourcesProgressBar.isGone = false
-
-                                // reset the status icon
-                                setStatusIcon()
+                    if (
+                        tab.content.title == getString(R.string.error_page_title) &&
+                        response.has("html") &&
+                        checkIsErrorPage(tab, response.getString("html")) &&
+                        arguments?.getString("rendered") == null
+                    ) {
+                        settingsViewModel.storeErrorPageTab(
+                            requireContext(),
+                            tab.id,
+                            tab.content.url
+                        )
+                        findNavController().navigate(
+                            R.id.action_global_browser_error_page,
+                            Bundle().apply {
+                                putString("site", tab.content.url)
+                                putBoolean("rendered", true)
                             }
+                        )
+                        return@let
+                    }
 
-                            val sum = distCache + origin + injector + proxy
-
-                            binding.sourcesProgressBar.removeAllViews()
-
-                            // Add direct-from-website source
-                            if (origin > 0) binding.sourcesProgressBar.addView(
-                                requireContext().createSegment(
-                                    origin.div(sum)
-                                        .times(100)
-                                        .run {
-                                            if (webPageLoadProgress == 100) this else this.times(
-                                                (100 - webPageLoadProgress).div(
-                                                    100.0F
-                                                )
-                                            )
-                                        },
-                                    R.color.ceno_sources_green
-                                )
+                    val extTabUrl = if (response.has(URL)) response.getString(URL)
+                        .withoutScheme() else "0"
+                    if (url == extTabUrl) {
+                        // Only update counts if the url included in the response matches the current tab url
+                        sourceCounts[url] = response
+                        requireContext().components.appStore.dispatch(
+                            AppAction.SourceCountsChange(
+                                sourceCounts
                             )
+                        )
+                    }
+                    sourceCounts[url]?.let { counts ->
+                        // update sources BottomSheet if the reference is not null
+                        webExtensionActionPopupPanel?.onCountsFetched(counts)
 
-                            // Add via-ceno-network source
-                            if ((proxy + injector) > 0) binding.sourcesProgressBar.addView(
-                                requireContext().createSegment(
-                                    (proxy + injector).div(sum)
-                                        .times(100)
-                                        .run {
-                                            if (webPageLoadProgress == 100) this else this.times(
-                                                (100 - webPageLoadProgress).div(
-                                                    100.0F
-                                                )
-                                            )
-                                        },
-                                    R.color.ceno_sources_orange
-                                )
-                            )
+                        val origin = if (counts.has(ORIGIN)) counts.getString(ORIGIN)
+                            .toFloat() else 0F
+                        val injector = if (counts.has(INJECTOR)) counts.getString(INJECTOR)
+                            .toFloat() else 0F
+                        val proxy = if (counts.has(PROXY)) counts.getString(PROXY)
+                            .toFloat() else 0F
+                        val distCache = if (counts.has(DIST_CACHE)) counts.getString(DIST_CACHE)
+                            .toFloat() else 0F
 
-                            // Add via Ceno cache
-                            if (distCache > 0) binding.sourcesProgressBar.addView(
-                                requireContext().createSegment(
-                                    distCache.div(sum)
-                                        .times(100)
-                                        .run {
-                                            if (webPageLoadProgress == 100) this else this.times(
-                                                (100 - webPageLoadProgress).div(
-                                                    100.0F
-                                                )
-                                            )
-                                        },
-                                    R.color.ceno_sources_blue
-                                )
-                            )
+                        if ((webPageLoadProgress == 100) || tab.content.fullScreen) {
+                            isFullyLoaded = true
+                            handler.removeCallbacksAndMessages(progressBarTrackerRunnable)
+                            handler.postDelayed(progressBarTrackerRunnable, HIDE_PROGRESS_BAR_DELAY)
+                        } else if (webPageLoadProgress < 100) {
+                            isFullyLoaded = false
+                            handler.removeCallbacksAndMessages(progressBarTrackerRunnable)
+                            binding.sourcesProgressBar.isGone = false
 
-                            // Add progressbar if the webpage hasn't loaded completely
-                            if (webPageLoadProgress < 100) binding.sourcesProgressBar.addView(
-                                requireContext().createSegment(
-                                    (100 - webPageLoadProgress).toFloat(),
-                                    R.color.ceno_grey_300
-                                )
-                            )
+                            // reset the status icon
+                            setStatusIcon()
                         }
-                        if (sourceCounts[url] == null) {
-                            binding.sourcesProgressBar.removeAllViews()
-                            binding.sourcesProgressBar.addView(
-                                requireContext().createSegment(
-                                    webPageLoadProgress.toFloat(),
-                                    R.color.ceno_grey_300
-                                )
+
+                        val sum = distCache + origin + injector + proxy
+
+                        binding.sourcesProgressBar.removeAllViews()
+
+                        // Add direct-from-website source
+                        if (origin > 0) binding.sourcesProgressBar.addView(
+                            requireContext().createSegment(
+                                origin.div(sum)
+                                    .times(100)
+                                    .run {
+                                        if (webPageLoadProgress == 100) this else this.times(
+                                            (100 - webPageLoadProgress).div(
+                                                100.0F
+                                            )
+                                        )
+                                    },
+                                R.color.ceno_sources_green
                             )
-                        }
+                        )
+
+                        // Add via-ceno-network source
+                        if ((proxy + injector) > 0) binding.sourcesProgressBar.addView(
+                            requireContext().createSegment(
+                                (proxy + injector).div(sum)
+                                    .times(100)
+                                    .run {
+                                        if (webPageLoadProgress == 100) this else this.times(
+                                            (100 - webPageLoadProgress).div(
+                                                100.0F
+                                            )
+                                        )
+                                    },
+                                R.color.ceno_sources_orange
+                            )
+                        )
+
+                        // Add via Ceno cache
+                        if (distCache > 0) binding.sourcesProgressBar.addView(
+                            requireContext().createSegment(
+                                distCache.div(sum)
+                                    .times(100)
+                                    .run {
+                                        if (webPageLoadProgress == 100) this else this.times(
+                                            (100 - webPageLoadProgress).div(
+                                                100.0F
+                                            )
+                                        )
+                                    },
+                                R.color.ceno_sources_blue
+                            )
+                        )
+
+                        // Add progressbar if the webpage hasn't loaded completely
+                        if (webPageLoadProgress < 100) binding.sourcesProgressBar.addView(
+                            requireContext().createSegment(
+                                (100 - webPageLoadProgress).toFloat(),
+                                R.color.ceno_grey_300
+                            )
+                        )
+                    }
+                    if (sourceCounts[url] == null) {
+                        binding.sourcesProgressBar.removeAllViews()
+                        binding.sourcesProgressBar.addView(
+                            requireContext().createSegment(
+                                webPageLoadProgress.toFloat(),
+                                R.color.ceno_grey_300
+                            )
+                        )
                     }
                 } else {
                     // The main point of this check is to make the progressBar visible (color accent) when the sources haven't been fetched yet
@@ -1018,6 +1042,12 @@ abstract class BaseBrowserFragment : Fragment(), UserInteractionHandler {
         super.onStop()
         handler.removeCallbacks(runnable)
         handler.removeCallbacks(progressBarTrackerRunnable)
+
+        val tabId = requireContext().components.core.store.state.selectedTab?.id ?: return
+        settingsViewModel.removeErrorPageTab(
+            requireContext(),
+            tabId
+        )
     }
 
     private suspend fun bookmarkTapped(sessionUrl: String, sessionTitle: String) = withContext(IO) {
@@ -1093,26 +1123,29 @@ abstract class BaseBrowserFragment : Fragment(), UserInteractionHandler {
         tab: TabSessionState,
         rawDom: String,
         reloadOnly: Boolean = false
-    ) : Boolean {
+    ): Boolean {
         if (!tab.content.securityInfo.isSecure)
             return false
 
         val tabCert = tab.content.securityInfo.certificate ?: return false
 
-        val pem = File( requireComponents.ouinet.config.caRootCertPath).readText()
+        val pem = File(requireComponents.ouinet.config.caRootCertPath).readText()
         val trusted = CertificateFactory.getInstance("X.509")
             .generateCertificate(pem.byteInputStream()) as X509Certificate
 
         try {
             tabCert.checkValidity()
             tabCert.verify(trusted.publicKey)
-        } catch (e: Exception) { return false }
+        } catch (e: Exception) {
+            return false
+        }
 
         if (reloadOnly) return true
 
-        val dom = rawDom.split("\n").also {
-            if (it.size < 2 ) return false
-        }
+        val dom = rawDom.split("\n")
+            .also {
+                if (it.size < 2) return false
+            }
 
         val injectedData = try {
             Base64.decode(dom[dom.size - 3].encodeToByteArray(), Base64.NO_WRAP)

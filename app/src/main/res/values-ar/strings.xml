@@ -354,15 +354,8 @@
     <string name="browser_menu_enable_reader_view">اظهر استعراض القارئ</string>
     <string name="browser_menu_disable_reader_view">إخفاء استعراض القارئ</string>
     <string name="error_page_title">خطأ بالصفحة</string>
-    <string name="error_page_header">اوبس! فشل تحميل الصفحة</string>
     <string name="tooltip_toolbar_description">اكتب في مربع البحث للتصفح</string>
     <string name="enable_debug_logs">تفعيل سجل منقح الأخطاء</string>
-    <string name="error_page_sub_header">معناه Ceno حاول كل الميكانيكيات للوصول للمحتوى, ولم ينجح احداها:</string>
-    <string name="error_page_learn_more">اعلم المزيد</string>
-    <string name="error_page_learn_more_header">تأكد أنك تتبع كل متطلبات تشغيل Ceno ليعمل</string>
-    <string name="error_page_learn_more_1">تستعمل نسخة حالية من متصفح Ceno. قد لا تستطيع النسخ القديمة التعامل مع احدث السيرفرات. تحقق عبر <a href="https://play.google.com/store/apps/details?id=ie.equalit.ceno">Download page</a> لأحدث النسخ.</string>
-    <string name="error_page_learn_more_2">كل ميكانيكيات الوصول في الإعدادات مفعلة.من ناحية أخرى Ceno لن يتجاوز فحوصات الأمان عند الوصول لمحتوى.</string>
-    <string name="error_page_learn_more_3">جهازك متصل بالإنترنت, أي أن متصفحك قادر على الوصول لبعض المواقع. علما كلا Ceno و Ouinet لا يمكنهما العمل عند اتصال انترنت غير متوفر.</string>
     <string name="start_tooltip_description">أطلق إمكانيات Ceno الكاملة – لنأخذ جولة لإكتشاف المزايا. واعطاء إمكانيات الوصول لمشاركة الصفحة حتى لو كان يعمل في الخلفية.</string>
     <string name="btn_exit">خروج</string>
     <string name="tooltip_shortcuts_description">فضّل مواقعك المفضلة كإختصار للوصول لها من الصفحة الرئيسية.</string>

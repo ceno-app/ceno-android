@@ -298,10 +298,6 @@
     <string name="canceled">Zrušeno</string>
     <string name="bridge_announcement_dialog_title">Aktualizace nastavení režimu mostu…</string>
     <string name="home_go_to_settings">Přejděte do Nastavení</string>
-    <string name="error_page_sub_header">To znamená, že Ceno vyzkoušelo všechny dostupné mechanismy pro přístup k obsahu, ale žádný z nich neuspěl:</string>
-    <string name="error_page_learn_more_2">Všechny přístupové mechanismy v Nastavení jsou povoleny. Jinak Ceno nebude moci obejít některé problémy s připojením při přístupu k obsahu.</string>
-    <string name="error_page_learn_more_1">Používáte aktuální verzi prohlížeče Ceno. Zastaralé verze nemusí být schopné komunikovat s novějšími injektory nebo jinými klienty. Zkontrolujte <a href="https://play.google.com/store/apps/details?id=ie.equalit.ceno">stránku ke stažení</a>, kde najdete nejnovější verzi.</string>
-    <string name="error_page_learn_more_3">Vaše zařízení má funkční připojení k síti, tj. váš běžný webový prohlížeč je schopen otevřít některé webové stránky. Ceno a Ouinet nemohou fungovat, když je veškeré síťové připojení vypnuto.</string>
     <string name="ceno_home_card_public_title">VEŘEJNÉ</string>
     <string name="status_enabled">Povoleno</string>
     <string name="ceno_permissions_category">Oprávnění</string>
@@ -340,9 +336,6 @@
     <string name="submit">Předložit</string>
     <string name="browser_menu_enable_reader_view">Zobrazit zobrazení čtenáře</string>
     <string name="error_page_title">Chybová stránka</string>
-    <string name="error_page_header">Jejda! Načtení webové stránky se nezdařilo.</string>
-    <string name="error_page_learn_more">Zjistěte více</string>
-    <string name="error_page_learn_more_header">Aby Ceno fungovalo, měli byste se ujistit, že jsou splněny následující požadavky</string>
     <string name="mozac_feature_downloads_dialog_download" tools:ignore="UnusedResources">Stáhnout</string>
     <string name="btn_next">Další</string>
     <string name="btn_exit">Výstup</string>

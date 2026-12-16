@@ -274,9 +274,6 @@
     <string name="no_content_shared">Наразі ви не ділитесь жодним контентом</string>
     <string name="confirm_clear_cached_content_desc">Ваш кешований контент буде негайно видалений</string>
     <string name="error_page_title">Cторінка помилок</string>
-    <string name="error_page_header">Ого! Не вдалося завантажити веб-сторінку.</string>
-    <string name="error_page_learn_more_header">Для того, щоб Ceno працював, ви повинні переконатися, що наступні вимоги є виконаними</string>
-    <string name="error_page_learn_more_2">Всі механізми доступу в Налаштуваннях увімкнені. Інакше Ceno не зможе обійти деякі проблеми з підключенням при доступі до контенту.</string>
     <string name="browser_menu_enable_reader_view">Показати перегляд читача</string>
     <string name="browser_menu_disable_reader_view">Приховати перегляд читача</string>
     <string name="preferences_about_geckoview">Вигляд Gecko</string>
@@ -288,10 +285,6 @@
         <item quantity="many">%d сайтів</item>
         <item quantity="other">%d сайтів</item>
     </plurals>
-    <string name="error_page_sub_header">Це означає, що Ceno спробувала всі доступні механізми доступу до контенту, але жоден з них не був успішним:</string>
-    <string name="error_page_learn_more">Дізнайтесь більше</string>
-    <string name="error_page_learn_more_1">Ви використовуєте останню версію браузера Ceno. Застарілі версії можуть не взаємодіяти з новими інжекторами або іншими користувачами. Перевірте <a href="https://play.google.com/store/apps/details?id=ie.equalit.ceno">Сторінку завантажень</a> аби отримати нову версію.</string>
-    <string name="error_page_learn_more_3">Ваш пристрій має робоче з\'єднання з мережею, тобто звичайний веб браузер може відкривати деякі вебсайти. Ceno та Ouinet не можуть працювати, якщо всі підключення до мережі вимкнено.</string>
     <string name="content_description_close_button">Закрити</string>
     <string name="mozac_feature_downloads_dialog_download" tools:ignore="UnusedResources">Завантажити</string>
     <string name="preferences_clear_behavior_option_1">Негайно</string>

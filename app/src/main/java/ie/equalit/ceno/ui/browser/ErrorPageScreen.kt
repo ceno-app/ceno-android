@@ -1,9 +1,7 @@
 package ie.equalit.ceno.ui.browser
 
-import android.R.attr.onClick
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -20,8 +18,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.colorResource
@@ -78,8 +74,10 @@ fun ErrorPageScreen(
             modifier = Modifier.fillMaxWidth(),
             enabled = !isLoading
         ) {
-            Text(stringResource(
-                R.string.try_again_now),
+            Text(
+                stringResource(
+                    R.string.try_again_now
+                ),
                 color = if (isLoading) MaterialTheme.colorScheme.onSecondary
                 else colorResource(R.color.primary_text_light_theme)
             )
@@ -93,6 +91,6 @@ private fun ErrorPageScreen_preview() {
     MaterialTheme {
         ErrorPageScreen(
             siteName = "dcomms.com"
-        ){}
+        ) {}
     }
 }

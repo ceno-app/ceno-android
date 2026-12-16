@@ -298,13 +298,6 @@
     <string name="browser_menu_enable_reader_view">Visa läsvy</string>
     <string name="browser_menu_disable_reader_view">Dölj läsvy</string>
     <string name="error_page_title">Felsida</string>
-    <string name="error_page_header">Hoppsan! Det gick inte att läsa in webbsidan.</string>
-    <string name="error_page_sub_header">Det betyder att Ceno försökte med alla tillgängliga metoder för att komma åt innehållet, men ingen lyckades:</string>
-    <string name="error_page_learn_more">Läs mer</string>
-    <string name="error_page_learn_more_header">Kontrollera att följande krav är uppfyllda för att Ceno ska fungera</string>
-    <string name="error_page_learn_more_1">Du använder en aktuell version av Ceno Browser. Föråldrade versioner kan kanske inte kommunicera med nyare injektorer eller andra klienter. Se <a href="https://play.google.com/store/apps/details?id=ie.equalit.ceno">hämtningssidan</a> för att hitta den senaste versionen.</string>
-    <string name="error_page_learn_more_2">Alla åtkomstmetoder i inställningarna är aktiverade. Annars kan Ceno inte kringgå vissa anslutningsproblem när innehåll hämtas.</string>
-    <string name="error_page_learn_more_3">Din enhet har en fungerande nätverksanslutning, det vill säga att din vanliga webbläsare kan öppna vissa webbplatser. Ceno och Ouinet kan inte fungera när all nätverksanslutning är avstängd.</string>
     <string name="preferences_clear_behavior_option_3">Rensa appdata och Ceno-cachen</string>
     <string name="preferences_theme_option_1">Mörkt</string>
     <string name="preferences_theme_option_2">Ljust</string>

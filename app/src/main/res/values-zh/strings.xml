@@ -300,18 +300,11 @@
     <string name="preferences_theme_option_3">依据电源选项</string>
     <string name="browser_menu_enable_reader_view">打开阅读模式</string>
     <string name="browser_menu_disable_reader_view">隐藏阅读模式</string>
-    <string name="error_page_learn_more_2">设置中的所有访问机制均已启用。否则，Ceno 在访问内容时将无法规避一些连接问题。</string>
-    <string name="error_page_learn_more_3">您的设备与网络的连接正常，即您的普通网络浏览器可以打开一些网站。当所有网络连接都关闭时，Ceno 和 Ouinet 将无法工作。</string>
     <string name="mozac_feature_downloads_dialog_download" tools:ignore="UnusedResources">下载</string>
-    <string name="error_page_sub_header">这意味着 Ceno 尝试了所有可用机制来访问内容，但都没有成功：</string>
     <plurals name="preferences_ceno_groups_count_subtitle">
         <item quantity="other">%d个网站</item>
     </plurals>
     <string name="error_page_title">异常页</string>
-    <string name="error_page_header">Oops！无法加载页面。</string>
-    <string name="error_page_learn_more">了解更多</string>
-    <string name="error_page_learn_more_header">您应该确保满足以下要求，Ceno才能工作</string>
-    <string name="error_page_learn_more_1">您正在运行最新版本的 Ceno 浏览器。过时的版本可能无法与较新的注入器或其他客户端通信。请查看<a href="https://play.google.com/store/apps/details?id=ie.equalit.ceno">下载页面</a>以查找最新版本。</string>
     <string name="website_button_link">https://ceno.app</string>
     <string name="about_content_title">共享网络！</string>
     <string name="support_button_text">支持</string>
