@@ -207,6 +207,11 @@ fun giveNotificationAndBatteryOptimizationPermissions() {
     //for allowing notifications
     permissionAllowButton().waitForExists(waitingTime)
     permissionAllowButton().click()
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.CINNAMON_BUN) {
+        // Android 17+ has an additional prompt for allowing notifications
+        permissionAllowButton().waitForExists(waitingTime)
+        permissionAllowButton().click()
+    }
     //for battery optimizations
     if (backgroundAllowButton().waitForExists(waitingTime)) {
         backgroundAllowButton().click()

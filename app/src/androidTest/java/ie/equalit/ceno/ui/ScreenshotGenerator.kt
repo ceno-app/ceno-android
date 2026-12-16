@@ -123,6 +123,12 @@ class ScreenshotGenerator {
                     permissionAllowButton().waitForExists(waitingTime)
                     takeScreenshotWithWait("onboarding_permissions_notifications")
                     permissionAllowButton().click()
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.CINNAMON_BUN) {
+                        // Android 17+ has an additional prompt for allowing notifications
+                        permissionAllowButton().waitForExists(waitingTime)
+                        takeScreenshotWithWait("onboarding_permissions_notifications_17")
+                        permissionAllowButton().click()
+                    }
                     //for battery optimizations
                     if (backgroundAllowButton().waitForExists(waitingTime)) {
                         takeScreenshotWithWait("onboarding_permissions_optimisation")
