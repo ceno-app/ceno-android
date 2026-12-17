@@ -130,7 +130,11 @@ class Core(
                     applicationScope = applicationScope,
                 ),
                 SearchMiddleware(context),
-                RecordingDevicesMiddleware(context, context.components.notificationsDelegate),
+                RecordingDevicesMiddleware(
+                    context,
+                    context.components.notificationsDelegate,
+                    applicationScope
+                ),
                 SaveToPDFMiddleware()
             ) + EngineMiddleware.create(engine),
         ).apply {
@@ -214,7 +218,7 @@ class Core(
         DefaultAddonUpdater(
             context,
             Frequency(1, TimeUnit.DAYS),
-            notificationsDelegate = context.components.notificationsDelegate,
+            store = store,
         )
     }
 

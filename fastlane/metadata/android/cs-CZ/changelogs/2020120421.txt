@@ -1,0 +1,8 @@
+### Změněno
+
+- Aktualizace uBlock Origin na 1.76.4
+- Aktualizace verzí několika závislostí
+
+### Opraveno
+
+- Překlep ve francouzském překladu

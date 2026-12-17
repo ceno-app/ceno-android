@@ -1,0 +1,4 @@
+### Změněno
+
+- Aktualizace Android-Components na 158.0.2
+- Aktualizace cacert.pem balíčkem vytvořeným 20. října 2026 ve 13:32:40 GMT

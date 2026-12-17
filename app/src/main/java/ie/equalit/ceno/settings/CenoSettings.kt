@@ -146,34 +146,10 @@ object CenoSettings {
             }
     }
 
-    private fun setCenoSourcesOrigin(context: Context, value: Boolean) {
-        val key = context.getString(R.string.pref_key_ceno_sources_origin)
-        PreferenceManager.getDefaultSharedPreferences(context)
-            .edit {
-                putBoolean(key, value)
-            }
-    }
-
-    private fun setCenoSourcesPrivate(context: Context, value: Boolean) {
-        val key = context.getString(R.string.pref_key_ceno_sources_private)
-        PreferenceManager.getDefaultSharedPreferences(context)
-            .edit {
-                putBoolean(key, value)
-            }
-    }
-
-    private fun setCenoSourcesPublic(context: Context, value: Boolean) {
-        val key = context.getString(R.string.pref_key_ceno_sources_public)
-        PreferenceManager.getDefaultSharedPreferences(context)
-            .edit {
-                putBoolean(key, value)
-            }
-    }
-
     private fun setCenoSourcesShared(context: Context, value: Boolean) {
         val key = context.getString(R.string.pref_key_ceno_sources_shared)
         PreferenceManager.getDefaultSharedPreferences(context)
-            .edit {
+            .edit(commit = true) {
                 putBoolean(key, value)
             }
     }
@@ -195,6 +171,7 @@ object CenoSettings {
             .getBoolean(
                 context.getString(R.string.pref_key_ceno_sources_public), true
             )
+
     fun getCenoCacheSize(context: Context): String? =
         PreferenceManager.getDefaultSharedPreferences(context)
             .getString(
@@ -291,13 +268,12 @@ object CenoSettings {
             }
     }
 
-    fun getLocalBTSources(context: Context): List<String>? {
+    fun getLocalBTSources(context: Context): Set<String>? {
         val sources = PreferenceManager.getDefaultSharedPreferences(context)
             .getString(
                 context.getString(R.string.pref_key_ouinet_extra_bittorrent_bootstraps), null
             ) ?: return null
-
-        return sources.split(" ")
+        return sources.split(" ").toSet()
     }
 
     fun setExtraBitTorrentBootstrap(context: Context, texts: Array<String>?) {
@@ -498,9 +474,6 @@ object CenoSettings {
         val status = context.components.json.decodeFromString<OuinetStatus>(responseBody)
         Logger.debug("Response body: $status")
         setOuinetState(context, status.state)
-        setCenoSourcesOrigin(context, status.origin_access)
-        setCenoSourcesPrivate(context, status.proxy_access)
-        setCenoSourcesPublic(context, status.injector_access)
         setCenoSourcesShared(context, status.distributed_cache)
         status.local_cache_size?.let {
             setCenoCacheSize(context, bytesToString(status.local_cache_size))
@@ -508,12 +481,10 @@ object CenoSettings {
         setOuinetVersion(context, status.ouinet_version)
         setOuinetBuildId(context, status.ouinet_build_id)
         setOuinetProtocol(context, status.ouinet_protocol)
-        setCenoEnableLog(context, status.logfile)
         setReachabilityStatus(context, status.udp_world_reachable)
         setLocalUdpEndpoint(context, status.local_udp_endpoints)
         setExternalUdpEndpoint(context, status.external_udp_endpoints)
         setPublicUdpEndpoint(context, status.public_udp_endpoints)
-        setExtraBitTorrentBootstrap(context, status.bt_extra_bootstraps)
         currentMetricsRecordId = status.current_metrics_record_id ?: ""
         if (shouldRefresh) context.components.cenoPreferences.sharedPrefsReload = true
     }

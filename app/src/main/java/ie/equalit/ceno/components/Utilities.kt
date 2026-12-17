@@ -5,6 +5,7 @@
 package ie.equalit.ceno.components
 
 import kotlinx.coroutines.CoroutineScope
+import mozilla.components.browser.state.store.BrowserStore
 import mozilla.components.feature.intent.processing.TabIntentProcessor
 import mozilla.components.feature.search.SearchUseCases
 import mozilla.components.feature.tabs.TabsUseCases
@@ -13,6 +14,7 @@ import mozilla.components.feature.tabs.TabsUseCases
  * Component group for miscellaneous components.
  */
 class Utilities(
+    private val store: BrowserStore,
     private val searchUseCases: SearchUseCases,
     private val tabsUseCases: TabsUseCases,
     private val applicationScope: CoroutineScope,
@@ -23,6 +25,7 @@ class Utilities(
      */
     val intentProcessor by lazy {
         TabIntentProcessor(
+            store = store,
             tabsUseCases,
             searchUseCases.newTabSearch,
             applicationScope = applicationScope

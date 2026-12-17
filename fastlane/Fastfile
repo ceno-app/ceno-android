@@ -146,7 +146,9 @@ platform :android do
   desc "Create and copy release notes from CHANGELOG.md to ${VERSION_CODE}.txt for production release"
   lane :createReleaseNotes do
     setVersionCodes
-    sh "sed \"1,/${VERSION_NAME}/d;/## \\[v/,\\$d\" ../CHANGELOG.md \
+    # Drop first 7 lines of CHANGELOG (i.e. the description)
+    # and drop everything after the first linked release title, e.g. [v2.12.4](...)
+    sh "sed \"1,7d;/## \\[v/,\\$d\" ../CHANGELOG.md \
         > metadata/android/en-US/changelogs/${VERSION_CODE_0}.txt"
     # arm64-v8a version code
     sh "cp metadata/android/en-US/changelogs/${VERSION_CODE_0}.txt metadata/android/en-US/changelogs/${VERSION_CODE_1}.txt"
@@ -212,6 +214,15 @@ platform :android do
 
       cleanRepo
     end
+  end
+
+  desc "Build test APKs and run test suite script"
+  lane :startTestSuite do
+      setVersionCodes
+      assembleDebugTest
+      Dir.chdir("../scripts") do
+        sh "./start_testsuite.sh -u -n ${VERSION_NAME}"
+      end
   end
 
   desc "Prepare release APKS, AAB, and release notes"

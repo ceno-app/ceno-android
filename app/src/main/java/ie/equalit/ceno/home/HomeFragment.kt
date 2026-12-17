@@ -220,7 +220,7 @@ class HomeFragment : BaseHomeFragment() {
     internal fun getTopSitesConfig(): TopSitesConfig {
         val settings = requireContext().cenoPreferences()
         return TopSitesConfig(
-            totalSites = settings.topSitesMaxLimit,
+            targetSitesCount = settings.topSitesMaxLimit,
             frecencyConfig = TopSitesFrecencyConfig(
                 FrecencyThresholdOption.SKIP_ONE_TIME_PAGES,
             ),

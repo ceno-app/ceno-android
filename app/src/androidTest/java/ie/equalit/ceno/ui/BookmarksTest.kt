@@ -52,7 +52,7 @@ class BookmarksTest {
     }
 
     @Test
-    fun verifyEmptyBookmarksMenuTest() {
+    fun defaultBookmarksMenuTest() {
         mDevice.waitForIdle()
         navigationToolbar {
         }.openThreeDotMenu {
@@ -61,12 +61,13 @@ class BookmarksTest {
             .openBookmarks {
                 verifyBookmarksView()
                 verifyAddFolderButton()
-                verifyEmptyBookmarksView()
+                verifyFolderTitle("Shortcuts")
+                verifyFolderTitle("Telegram channels")
             }
     }
 
     @Test
-    fun verifyAddBookmarkButtonTest() {
+    fun addBookmarkButtonTest() {
         val defaultWebPage = TestAssetHelper.getGenericAsset(mockWebServer, 1)
 
         navigationToolbar {
@@ -75,11 +76,12 @@ class BookmarksTest {
         }
         navigationToolbar {
         }.openThreeDotMenu {
+            mDevice.waitForIdle(5000)
             verifyAddBookmarksButtonExists()
+            clickAddOrRemoveBookmark()
         }
-            .bookmarkPage {
-                //            verifySnackBarText("Saved in “Bookmarks”")
-            }
+        // Wait for bookmark added snackbar to be gone
+        Thread.sleep(5000)
         navigationToolbar {
         }.openThreeDotMenu {
             mDevice.waitForIdle(5000)
@@ -222,19 +224,11 @@ class BookmarksTest {
     fun deleteBookmarkTest() {
         val defaultWebPage = TestAssetHelper.getGenericAsset(mockWebServer, 1)
 
-        navigationToolbar {
-        }.enterUrlAndEnterToBrowser(defaultWebPage.url) {
-            verifyPageContent("Page content: 1")
-        }
+        createBookmarkItem(defaultWebPage.url.toString(), defaultWebPage.title, null)
+
         navigationToolbar {
         }.openThreeDotMenu {
             mDevice.waitForIdle(5000)
-            verifyAddBookmarksButtonExists()
-        }
-            .bookmarkPage {
-            }
-        navigationToolbar {
-        }.openThreeDotMenu {
         }
             .openBookmarks {
                 verifyBookmarksView()

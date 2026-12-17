@@ -113,7 +113,6 @@ class ThreeDotMenuTest {
             verifyRequestDesktopSiteToggleExists()
             verifyClearCenoButtonExists()
             verifyAddToHomescreenButtonExists()
-            verifyAddToShortcutsButtonExists()
             verifyFindInPageButtonExists()
             verifyUblockOriginButtonExists()
             verifyBookmarksButtonExists()

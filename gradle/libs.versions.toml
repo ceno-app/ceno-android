@@ -13,7 +13,7 @@ androidx_swiperefreshlayout = "1.2.0"
 androidx_work = "2.12.0"
 
 # Android Components
-android_components = "160.0"
+android_components = "162.0"
 
 # Google
 google_composecompiler = "1.5.15"
@@ -26,7 +26,7 @@ gradle_kotlin_plugin = "2.4.21"
 # Kotlin
 kotlin_coroutines = "1.11.0"
 kotlin_serialization = "1.13.0"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 
 # Testing
 testing_androidx_core = "1.7.0"
@@ -39,7 +39,7 @@ testing_jacoco = "0.8.15"
 testing_mockwebserver = "5.5.1"
 
 # Third Party
-sentry = "8.64.0"
+sentry = "8.67.0"
 gson = "2.15.0"
 tooltips = "3.3.2"
 fastlane_version = "2.1.1"
@@ -51,8 +51,8 @@ snakeyaml_version = "2.7"
 
 ktlint_version = "1.8.0"
 detekt = "1.23.8"
-jvm = "2.4.21"
-serialization = "2.4.21"
+jvm = "2.5.0"
+serialization = "2.5.0"
 material3Android = "1.4.0"
 espresso_contrib = "3.7.0"
 hamcrest = "3.0"

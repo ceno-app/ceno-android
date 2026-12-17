@@ -15,6 +15,7 @@ fun TopSite.name(): String = when (this) {
     is TopSite.Frecent -> "FRECENT"
     is TopSite.Pinned -> "PINNED"
     is TopSite.Provided -> "PROVIDED"
+    is TopSite.DefaultPinned -> "DEFAULT_PINNED"
 }
 
 /**

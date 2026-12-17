@@ -4,6 +4,7 @@ import ie.equalit.ceno.helpers.AndroidAssetDispatcher
 import ie.equalit.ceno.helpers.BrowserActivityTestRule
 import ie.equalit.ceno.helpers.RetryTestRule
 import ie.equalit.ceno.helpers.TestAssetHelper
+import ie.equalit.ceno.ui.robots.mDevice
 import ie.equalit.ceno.ui.robots.navigationToolbar
 import ie.equalit.ceno.ui.robots.onboarding
 import okhttp3.mockwebserver.MockWebServer
@@ -45,8 +46,10 @@ class ReaderViewTest {
         navigationToolbar {
         }.enterUrlAndEnterToBrowser(readerViewPage.url) {
         }
+        mDevice.waitForIdle(5000)
         navigationToolbar {
         }.openThreeDotMenu {
+            mDevice.waitForIdle(5000)
             verifyEnableReaderViewButton()
         }
             .clickReaderViewButton {
@@ -58,6 +61,7 @@ class ReaderViewTest {
             }
         navigationToolbar {
         }.openThreeDotMenu {
+            mDevice.waitForIdle(5000)
             verifyDisableReaderViewButton()
         }
             .clickDisableReaderViewButton {
@@ -72,8 +76,10 @@ class ReaderViewTest {
         navigationToolbar {
         }.enterUrlAndEnterToBrowser(readerViewPage.url) {
         }
+        mDevice.waitForIdle(5000)
         navigationToolbar {
         }.openThreeDotMenu {
+            mDevice.waitForIdle(5000)
             verifyEnableReaderViewButton()
         }
             .clickReaderViewButton {
@@ -95,8 +101,10 @@ class ReaderViewTest {
         navigationToolbar {
         }.enterUrlAndEnterToBrowser(readerViewPage.url) {
         }
+        mDevice.waitForIdle(5000)
         navigationToolbar {
         }.openThreeDotMenu {
+            mDevice.waitForIdle(5000)
             verifyEnableReaderViewButton()
         }
             .clickReaderViewButton {
@@ -120,8 +128,10 @@ class ReaderViewTest {
         navigationToolbar {
         }.enterUrlAndEnterToBrowser(readerViewPage.url) {
         }
+        mDevice.waitForIdle(5000)
         navigationToolbar {
         }.openThreeDotMenu {
+            mDevice.waitForIdle(5000)
             verifyEnableReaderViewButton()
         }
             .clickReaderViewButton {
