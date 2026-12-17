@@ -90,6 +90,15 @@
         app:layout_anchor="@id/toolbar"
         app:layout_anchorGravity="top" />
 
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/errorPageProgressBar"
+        android:layout_height="4dp"
+        android:layout_width="match_parent"
+        android:indeterminate="true"
+        android:visibility="gone"
+        app:layout_anchor="@id/toolbar"
+        app:layout_anchorGravity="top" />
+
     <View
         android:id="@+id/progressBarShield"
         android:layout_width="match_parent"

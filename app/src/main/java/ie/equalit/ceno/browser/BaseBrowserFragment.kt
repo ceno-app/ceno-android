@@ -54,6 +54,7 @@ import ie.equalit.ceno.search.AwesomeBarWrapper
 import ie.equalit.ceno.settings.Settings
 import ie.equalit.ceno.tabs.TabCounterView
 import ie.equalit.ceno.ui.theme.ThemeManager
+import ie.equalit.ceno.ui.viewModels.OuinetViewModel
 import ie.equalit.ceno.ui.viewModels.SettingsViewModel
 import ie.equalit.ouinet.Ouinet
 import io.sentry.vendor.Base64
@@ -126,9 +127,9 @@ abstract class BaseBrowserFragment : Fragment(), UserInteractionHandler {
     private val swipeRefreshFeature = ViewBoundFeatureWrapper<SwipeRefreshFeature>()
     private val windowFeature = ViewBoundFeatureWrapper<WindowFeature>()
     protected var webExtensionActionPopupPanel: WebExtensionActionPopupPanel? = null
-    private lateinit var runnable: Runnable
+    protected lateinit var runnable: Runnable
     private lateinit var progressBarTrackerRunnable: Runnable
-    private var handler = Handler(Looper.getMainLooper())
+    protected var handler = Handler(Looper.getMainLooper())
 
     private val readerViewFeature = ViewBoundFeatureWrapper<ReaderViewIntegration>()
 
@@ -758,7 +759,7 @@ abstract class BaseBrowserFragment : Fragment(), UserInteractionHandler {
 
     companion object {
         private const val SESSION_ID = "session_id"
-        private const val SOURCES_COUNT_FETCH_DELAY = 500L
+        protected const val SOURCES_COUNT_FETCH_DELAY = 500L
         private const val HIDE_PROGRESS_BAR_DELAY = 1500L
 
         const val DIST_CACHE = "dist-cache"
@@ -795,8 +796,15 @@ abstract class BaseBrowserFragment : Fragment(), UserInteractionHandler {
                     // set sources progress bar
                     val response = JSONObject(message)
 
+                    val isErrorPageKnown = settingsViewModel.isTabSessionErrorPage(
+                        requireContext(),
+                        tab.id,
+                        tab.content.url
+                    )
+
                     if (
                         tab.content.title == getString(R.string.error_page_title) &&
+                        !isErrorPageKnown &&
                         response.has("html") &&
                         checkIsErrorPage(tab, response.getString("html")) &&
                         arguments?.getString("rendered") == null
@@ -844,6 +852,7 @@ abstract class BaseBrowserFragment : Fragment(), UserInteractionHandler {
                             isFullyLoaded = true
                             handler.removeCallbacksAndMessages(progressBarTrackerRunnable)
                             handler.postDelayed(progressBarTrackerRunnable, HIDE_PROGRESS_BAR_DELAY)
+                            binding.errorPageProgressBar.isGone = true
                         } else if (webPageLoadProgress < 100) {
                             isFullyLoaded = false
                             handler.removeCallbacksAndMessages(progressBarTrackerRunnable)
@@ -871,7 +880,10 @@ abstract class BaseBrowserFragment : Fragment(), UserInteractionHandler {
                                     },
                                 R.color.ceno_sources_green
                             )
-                        )
+                        ).also {
+                            binding.errorPageProgressBar
+                                .setIndicatorColor(requireContext().getColor(R.color.ceno_sources_green))
+                        }
 
                         // Add via-ceno-network source
                         if ((proxy + injector) > 0) binding.sourcesProgressBar.addView(
@@ -887,7 +899,10 @@ abstract class BaseBrowserFragment : Fragment(), UserInteractionHandler {
                                     },
                                 R.color.ceno_sources_orange
                             )
-                        )
+                        ).also {
+                            binding.errorPageProgressBar
+                                .setIndicatorColor(requireContext().getColor(R.color.ceno_sources_orange))
+                        }
 
                         // Add via Ceno cache
                         if (distCache > 0) binding.sourcesProgressBar.addView(
@@ -903,7 +918,10 @@ abstract class BaseBrowserFragment : Fragment(), UserInteractionHandler {
                                     },
                                 R.color.ceno_sources_blue
                             )
-                        )
+                        ).also {
+                            binding.errorPageProgressBar
+                                .setIndicatorColor(requireContext().getColor(R.color.ceno_sources_blue))
+                        }
 
                         // Add progressbar if the webpage hasn't loaded completely
                         if (webPageLoadProgress < 100) binding.sourcesProgressBar.addView(
@@ -911,7 +929,10 @@ abstract class BaseBrowserFragment : Fragment(), UserInteractionHandler {
                                 (100 - webPageLoadProgress).toFloat(),
                                 R.color.ceno_grey_300
                             )
-                        )
+                        ).also {
+                            binding.errorPageProgressBar
+                                .setIndicatorColor(requireContext().getColor(R.color.ceno_grey_300))
+                        }
                     }
                     if (sourceCounts[url] == null) {
                         binding.sourcesProgressBar.removeAllViews()
@@ -1011,7 +1032,7 @@ abstract class BaseBrowserFragment : Fragment(), UserInteractionHandler {
         } ?: setStatusIcon()
     }
 
-    private fun updateStats() {
+    protected fun updateStats() {
 
         context?.components?.webExtensionPort?.mPort?.let {
             it.setDelegate(portDelegate)

@@ -15,18 +15,35 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.res.colorResource
 import androidx.core.net.toUri
+import androidx.core.view.isGone
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
 import ie.equalit.ceno.R
+import ie.equalit.ceno.components.ceno.appstate.AppAction
+import ie.equalit.ceno.ext.components
+import ie.equalit.ceno.ext.createSegment
+import ie.equalit.ceno.ext.requireComponents
+import ie.equalit.ceno.ext.withoutScheme
 import ie.equalit.ceno.ui.browser.ErrorPageScreen
 import ie.equalit.ceno.ui.theme.ThemeUtils.isNightMode
 import ie.equalit.ceno.ui.viewModels.OuinetViewModel
+import ie.equalit.ceno.ui.viewModels.SettingsViewModel
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Dispatchers.IO
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import mozilla.components.browser.state.selector.selectedTab
 import mozilla.components.support.base.feature.UserInteractionHandler
 import mozilla.components.ui.widgets.VerticalSwipeRefreshLayout
+import org.json.JSONObject
+import org.mozilla.geckoview.WebExtension
 
 class BaseBrowserErrorPageFragment : BaseBrowserFragment(), UserInteractionHandler {
 
-    private val ouinetViewModel: OuinetViewModel by viewModels()
+    val ouinetViewModel: OuinetViewModel by viewModels()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -49,6 +66,16 @@ class BaseBrowserErrorPageFragment : BaseBrowserFragment(), UserInteractionHandl
                 }
             }
 
+        runnable = Runnable {
+            lifecycleScope.launch {
+                withContext(IO) {
+                    updateStats()
+                    handler.postDelayed(runnable, SOURCES_COUNT_FETCH_DELAY)
+                }
+            }
+        }
+
+
         composeView.setContent {
             val DarkColorScheme = darkColorScheme(
                 background = colorResource(R.color.ceno_home_background),
@@ -67,7 +94,13 @@ class BaseBrowserErrorPageFragment : BaseBrowserFragment(), UserInteractionHandl
                             siteName,
                             isLoading
                         ) {
-                            ouinetViewModel.restartOuinet(requireContext())
+                            ouinetViewModel.restartOuinet(requireContext()) {
+                                CoroutineScope(Dispatchers.Main).launch {
+                                    requireComponents.useCases.sessionUseCases.reload.invoke()
+                                    binding.errorPageProgressBar.isGone = false
+                                    ouinetViewModel.setRestartStateLoading(false)
+                                }
+                            }
                         }
                     }
                 }
