@@ -283,10 +283,6 @@ class ThreeDotMenuTest {
             }
     }
 
-    // TODO: this feature is needs permissions for
-    //  Android  9 and 11 on our preferred test devices
-    //  for these version, Xiaomi Redmi Note 8 and 11
-    @SdkSuppress(minSdkVersion = 31)
     @Test
     fun addToHomeScreenTest() {
         val defaultWebPage = TestAssetHelper.getGenericAsset(mockWebServer, 1)

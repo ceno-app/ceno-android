@@ -5,6 +5,7 @@
 package ie.equalit.ceno.ui.robots
 
 import android.net.Uri
+import android.os.Build
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.assertion.ViewAssertions.matches
 import androidx.test.espresso.matcher.ViewMatchers
@@ -140,7 +141,11 @@ fun navigateToSourcesAndSet(website: Boolean, private: Boolean, public: Boolean,
     }
         .openSettings {
             Thread.sleep(5000)
-            clickDownRecyclerView(16)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA) {
+                scrollToText("Tracking Protection")
+            } else {
+                clickDownRecyclerView(16)
+            }
             Thread.sleep(5000)
             verifyWebsiteSourcesButton()
             verifyWebsiteSourcesSummary()

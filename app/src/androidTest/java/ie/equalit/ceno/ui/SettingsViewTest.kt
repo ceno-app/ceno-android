@@ -226,7 +226,11 @@ class SettingsViewTest {
         }
             .openSettings {
                 Thread.sleep(5000)
-                clickDownRecyclerView(17)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA) {
+                    scrollToText("Network Details")
+                } else {
+                    clickDownRecyclerView(17)
+                }
                 verifyTrackingProtectionButton()
                 Thread.sleep(5000)
             }
@@ -295,7 +299,11 @@ class SettingsViewTest {
         }
             .openSettings {
                 Thread.sleep(5000)
-                clickDownRecyclerView(17)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA) {
+                    scrollToText("Tracking Protection")
+                } else {
+                    clickDownRecyclerView(17)
+                }
                 Thread.sleep(5000)
             }
             .openSettingsViewSources {
@@ -319,7 +327,11 @@ class SettingsViewTest {
         }
             .openSettings {
                 Thread.sleep(5000)
-                clickDownRecyclerView(19)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA) {
+                    scrollToText("Enable log file")
+                } else {
+                    clickDownRecyclerView(19)
+                }
                 verifyCenoNetworkDetailsButton()
                 Thread.sleep(5000)
             }
