@@ -7,12 +7,14 @@ package ie.equalit.ceno.browser
 import android.os.Build
 import android.os.Bundle
 import android.view.View
+import androidx.activity.OnBackPressedCallback
 import androidx.activity.addCallback
 import androidx.core.content.res.ResourcesCompat
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import ie.equalit.ceno.R
 import ie.equalit.ceno.ext.requireComponents
+import ie.equalit.ceno.home.BaseHomeFragment
 import ie.equalit.ceno.settings.Settings
 import ie.equalit.ceno.tooltip.CenoTooltip
 import ie.equalit.ceno.tooltip.CenoTourStartOverlay
@@ -54,6 +56,11 @@ class BrowserFragment : BaseBrowserFragment(), UserInteractionHandler {
         }
 
         binding.swipeRefresh.visibility = View.VISIBLE
+
+//        requireActivity().onBackPressedDispatcher.addCallback {
+//            isEnabled = false
+//            this@BrowserFragment.onBackPressed()
+//        }
     }
 
     @Suppress("LongMethod")
