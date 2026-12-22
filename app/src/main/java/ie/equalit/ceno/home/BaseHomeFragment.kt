@@ -34,6 +34,7 @@ import ie.equalit.ceno.search.AwesomeBarWrapper
 import ie.equalit.ceno.settings.Settings
 import ie.equalit.ceno.tabs.TabCounterView
 import ie.equalit.ceno.ui.theme.ThemeManager
+import mozilla.components.browser.state.selector.selectedTab
 import mozilla.components.browser.thumbnails.BrowserThumbnails
 import mozilla.components.browser.toolbar.BrowserToolbar
 import mozilla.components.browser.toolbar.display.DisplayToolbar
@@ -296,11 +297,17 @@ abstract class BaseHomeFragment : Fragment(), UserInteractionHandler {
         )
         val callback: OnBackPressedCallback = object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                // Custom back press logic
-                this@BaseHomeFragment.onBackPressed()
-                isEnabled = false
-                findNavController().popBackStack()
-                requireActivity().onBackPressedDispatcher.onBackPressed()
+                val session = requireComponents.core.store.state.selectedTab
+                if (session?.content?.canGoBack == true) {
+                    requireComponents.useCases.sessionUseCases.goBack.invoke()
+                } else {
+                    // Custom back press logic
+                    if (!this@BaseHomeFragment.onBackPressed()) {
+                        isEnabled = false
+                        findNavController().popBackStack()
+                        requireActivity().onBackPressedDispatcher.onBackPressed()
+                    }
+                }
             }
         }
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)

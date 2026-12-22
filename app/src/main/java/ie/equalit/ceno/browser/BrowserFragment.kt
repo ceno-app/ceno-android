@@ -54,21 +54,6 @@ class BrowserFragment : BaseBrowserFragment(), UserInteractionHandler {
         }
 
         binding.swipeRefresh.visibility = View.VISIBLE
-
-        requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner) {
-            if (!isAdded) {
-                isEnabled = false
-                requireActivity().onBackPressedDispatcher.onBackPressed()
-                return@addCallback
-            }
-
-            val session = requireComponents.core.store.state.selectedTab
-            if (session?.content?.canGoBack == true) {
-                requireComponents.useCases.sessionUseCases.goBack.invoke()
-            } else {
-                findNavController().popBackStack()
-            }
-        }
     }
 
     @Suppress("LongMethod")
