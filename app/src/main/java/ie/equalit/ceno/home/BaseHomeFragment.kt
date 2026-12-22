@@ -15,6 +15,7 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.CallSuper
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContentProviderCompat.requireContext
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.NavHostFragment
@@ -297,17 +298,10 @@ abstract class BaseHomeFragment : Fragment(), UserInteractionHandler {
         )
         val callback: OnBackPressedCallback = object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                val session = requireComponents.core.store.state.selectedTab
-                if (session?.content?.canGoBack == true) {
-                    requireComponents.useCases.sessionUseCases.goBack.invoke()
-                } else {
-                    // Custom back press logic
-                    if (!this@BaseHomeFragment.onBackPressed()) {
-                        isEnabled = false
-                        findNavController().popBackStack()
-                        requireActivity().onBackPressedDispatcher.onBackPressed()
-                    }
-                }
+                this@BaseHomeFragment.onBackPressed()
+                isEnabled = false
+                findNavController().popBackStack()
+                requireActivity().onBackPressedDispatcher.onBackPressed()
             }
         }
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)

@@ -552,8 +552,13 @@ abstract class BaseBrowserFragment : Fragment(), UserInteractionHandler {
         val callback: OnBackPressedCallback = object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 // Custom back press logic
+                val session = requireComponents.core.store.state.selectedTab
+                if (session?.content?.canGoBack == true) {
+                    requireComponents.useCases.sessionUseCases.goBack.invoke()
+                } else {
+                    isEnabled = false
+                }
                 this@BaseBrowserFragment.onBackPressed()
-                isEnabled = false
             }
         }
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
@@ -730,7 +735,11 @@ abstract class BaseBrowserFragment : Fragment(), UserInteractionHandler {
     override fun onBackPressed(): Boolean {
         handler.removeCallbacksAndMessages(progressBarTrackerRunnable)
         handler.postDelayed(progressBarTrackerRunnable, HIDE_PROGRESS_BAR_DELAY)
-        return backButtonHandler.any { it.onBackPressed() }
+        if (!backButtonHandler.any { it.onBackPressed() }) {
+            findNavController().popBackStack()
+            return true
+        }
+        return false
     }
 
     final override fun onHomePressed(): Boolean {
