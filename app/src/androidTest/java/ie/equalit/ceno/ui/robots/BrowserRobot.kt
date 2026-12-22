@@ -151,6 +151,11 @@ class BrowserRobot {
                         .waitForExists(waitingTime)
                     selectAllText = mDevice.findObject(By.textContains("SELECT ALL"))
                 }
+                if (selectAllText == null) {
+                    mDevice.findObject(UiSelector().textContains("Select All"))
+                        .waitForExists(waitingTime)
+                    selectAllText = mDevice.findObject(By.textContains("Select All"))
+                }
                 selectAllText.click()
             }
 

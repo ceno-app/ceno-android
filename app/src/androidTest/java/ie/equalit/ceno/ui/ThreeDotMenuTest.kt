@@ -103,6 +103,7 @@ class ThreeDotMenuTest {
         }
         navigationToolbar {
         }.openThreeDotMenu {
+            mDevice.waitForIdle(5000)
             verifyThreeDotMenuExists()
             verifyBackButtonExists()
             verifyForwardButtonExists()
@@ -303,18 +304,18 @@ class ThreeDotMenuTest {
         }
             .openAddToHomeScreen {
                 clickAddAutomaticallyToHomeScreenButton()
-                if (Build.VERSION.SDK_INT == Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+                if (Build.VERSION.SDK_INT == Build.VERSION_CODES.TIRAMISU) {
                     mDevice.pressHome()
                 }
             }
             // Need to figure out how to press home button on Android 15? or all versions
             .openHomeScreenShortcut(defaultWebPage.title) {
-                mDevice.waitForIdle()
+                mDevice.waitForIdle(5000)
                 verifyExternalUrlDialogTitle()
                 verifyExternalUrlDialogMessage()
                 verifyExternalUrlDialogCheckbox()
                 externalUrlContinueButton().click()
-                mDevice.waitForIdle()
+                mDevice.waitForIdle(5000)
                 verifyUrl(defaultWebPage.displayUrl)
             }
     }
