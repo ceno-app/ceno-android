@@ -298,10 +298,12 @@ abstract class BaseHomeFragment : Fragment(), UserInteractionHandler {
         )
         val callback: OnBackPressedCallback = object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                this@BaseHomeFragment.onBackPressed()
-                isEnabled = false
-                findNavController().popBackStack()
-                requireActivity().onBackPressedDispatcher.onBackPressed()
+                if (!this@BaseHomeFragment.onBackPressed()) {
+                    //                isEnabled = false
+                    if (!findNavController().popBackStack()) {
+                        requireActivity().finish()
+                    }
+                }
             }
         }
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)

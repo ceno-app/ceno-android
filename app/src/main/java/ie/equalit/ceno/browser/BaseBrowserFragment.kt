@@ -556,9 +556,9 @@ abstract class BaseBrowserFragment : Fragment(), UserInteractionHandler {
                 if (session?.content?.canGoBack == true) {
                     requireComponents.useCases.sessionUseCases.goBack.invoke()
                 } else {
+                    this@BaseBrowserFragment.onBackPressed()
                     isEnabled = false
                 }
-                this@BaseBrowserFragment.onBackPressed()
             }
         }
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
