@@ -67,6 +67,8 @@ class HomepageTest {
         }.goBack {
             // Close text entry pop-up
         }.goBack {
+            verifyPageContent("Page content: 1")
+        }.goBack {
             verifyPageContent("Page content: 2")
         }.goBack {
             verifyPageContent("Page content: 3")

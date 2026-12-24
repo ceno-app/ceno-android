@@ -57,10 +57,12 @@ class BrowserFragment : BaseBrowserFragment(), UserInteractionHandler {
 
         binding.swipeRefresh.visibility = View.VISIBLE
 
-//        requireActivity().onBackPressedDispatcher.addCallback {
-//            isEnabled = false
-//            this@BrowserFragment.onBackPressed()
-//        }
+        requireActivity().onBackPressedDispatcher.addCallback {
+            if (!this@BrowserFragment.toolbar.onBackPressed()) {
+                isEnabled = false
+                requireActivity().onBackPressedDispatcher.onBackPressed()
+            }
+        }
     }
 
     @Suppress("LongMethod")
