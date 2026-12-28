@@ -552,12 +552,14 @@ abstract class BaseBrowserFragment : Fragment(), UserInteractionHandler {
         val callback: OnBackPressedCallback = object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 // Custom back press logic
-                val session = requireComponents.core.store.state.selectedTab
-                if (session?.content?.canGoBack == true) {
-                    requireComponents.useCases.sessionUseCases.goBack.invoke()
-                } else {
-                    this@BaseBrowserFragment.onBackPressed()
-                    isEnabled = false
+                if (!toolbar.onBackPressed()) {
+                    val session = requireComponents.core.store.state.selectedTab
+                    if (session?.content?.canGoBack == true) {
+                        requireComponents.useCases.sessionUseCases.goBack.invoke()
+                    } else {
+                        this@BaseBrowserFragment.onBackPressed()
+                        isEnabled = false
+                    }
                 }
             }
         }
