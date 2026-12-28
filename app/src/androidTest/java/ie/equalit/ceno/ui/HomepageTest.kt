@@ -70,6 +70,15 @@ class HomepageTest {
             verifyPageContent("Page content: 1")
         }.goBack {
             verifyPageContent("Page content: 2")
+        }
+        navigationToolbar {
+            // Open text entry for address bar
+        }.clickToolbar {
+            // Close text entry keyboard
+        }.goBack {
+            // Close text entry pop-up
+        }.goBack {
+            verifyPageContent("Page content: 2")
         }.goBack {
             verifyPageContent("Page content: 3")
         }.goBack {
