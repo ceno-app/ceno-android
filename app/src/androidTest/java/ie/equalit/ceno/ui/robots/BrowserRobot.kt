@@ -32,7 +32,6 @@ class BrowserRobot {
     * document.querySelector('#testContent').innerText == expectedText
     */
     fun verifyPageContent(expectedText: String) {
-        mDevice.waitForObjects(mDevice.findObject(UiSelector().resourceId("android.webkit.WebView")))
         assertTrue(
             mDevice.findObject(
                 UiSelector()
