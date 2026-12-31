@@ -228,9 +228,6 @@ open class BrowserActivity : BaseActivity(),
             }
         }
 
-        // Since Ouinet 1.8, the updateOuinetStatus method is not reliably updating the endpoints
-        // so added additional call to updateEndpoints() here
-        components.ouinet.updateEndpoints()
         updateOuinetStatus()
 
         if (Settings.isOuinetMetricsEnabled(this)) NetworkMetrics(
@@ -336,7 +333,10 @@ open class BrowserActivity : BaseActivity(),
                                 (System.currentTimeMillis() - screenStartTime) / MILLISECOND
                             hasOuinetStarted = true
                         }
-                        if (status == RunningState.Started || status == RunningState.Degraded) {
+                        if (status == RunningState.Started ||
+                            status == RunningState.Degraded ||
+                            status == RunningState.Starting
+                            ) {
                             components.ouinet.updateEndpoints()
                         }
                     }

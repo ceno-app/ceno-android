@@ -12,6 +12,7 @@ import ie.equalit.ceno.helpers.TestHelper
 import ie.equalit.ceno.ui.robots.clickDefaultShortcut
 import ie.equalit.ceno.ui.robots.clickNext
 import ie.equalit.ceno.ui.robots.onboarding
+import ie.equalit.ceno.ui.robots.standby
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.After
 import org.junit.Before
@@ -35,10 +36,8 @@ class TooltipsTest {
             dispatcher = AndroidAssetDispatcher()
             start()
         }
-        mDevice.wait(
-            Until.gone(By.res("${TestHelper.packageName}:id/iv_standby_logo")),
-            TestAssetHelper.waitingTime
-        )
+        standby {
+        }.waitForStandbyIfNeeded()
     }
 
     @After

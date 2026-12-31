@@ -103,6 +103,7 @@ class ThreeDotMenuTest {
         }
         navigationToolbar {
         }.openThreeDotMenu {
+            mDevice.waitForIdle(5000)
             verifyThreeDotMenuExists()
             verifyBackButtonExists()
             verifyForwardButtonExists()
@@ -283,10 +284,6 @@ class ThreeDotMenuTest {
             }
     }
 
-    // TODO: this feature is needs permissions for
-    //  Android  9 and 11 on our preferred test devices
-    //  for these version, Xiaomi Redmi Note 8 and 11
-    @SdkSuppress(minSdkVersion = 31)
     @Test
     fun addToHomeScreenTest() {
         val defaultWebPage = TestAssetHelper.getGenericAsset(mockWebServer, 1)
@@ -307,18 +304,18 @@ class ThreeDotMenuTest {
         }
             .openAddToHomeScreen {
                 clickAddAutomaticallyToHomeScreenButton()
-                if (Build.VERSION.SDK_INT == Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+                if (Build.VERSION.SDK_INT == Build.VERSION_CODES.TIRAMISU) {
                     mDevice.pressHome()
                 }
             }
             // Need to figure out how to press home button on Android 15? or all versions
             .openHomeScreenShortcut(defaultWebPage.title) {
-                mDevice.waitForIdle()
+                mDevice.waitForIdle(5000)
                 verifyExternalUrlDialogTitle()
                 verifyExternalUrlDialogMessage()
                 verifyExternalUrlDialogCheckbox()
                 externalUrlContinueButton().click()
-                mDevice.waitForIdle()
+                mDevice.waitForIdle(5000)
                 verifyUrl(defaultWebPage.displayUrl)
             }
     }

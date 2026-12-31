@@ -481,8 +481,10 @@ class ScreenshotGenerator {
                 takeScreenshotWithWait("tabs_tray_three_dot")
             }
             .closeMenu {
+                mDevice.waitForIdle(waitingTime)
             }
             .goBackFromTabTray {
+                mDevice.waitForIdle(waitingTime)
             }
         homepage {
         }.openPersonalHomepage {
