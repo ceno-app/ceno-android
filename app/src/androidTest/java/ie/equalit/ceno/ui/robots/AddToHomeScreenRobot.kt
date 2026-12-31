@@ -5,6 +5,7 @@
 package ie.equalit.ceno.ui.robots
 
 import android.os.Build
+import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiSelector
 import ie.equalit.ceno.helpers.TestAssetHelper.waitingTime
 
@@ -14,8 +15,15 @@ import ie.equalit.ceno.helpers.TestAssetHelper.waitingTime
 class AddToHomeScreenRobot {
 
     fun clickCancelAddToHomeScreenButton() {
-        cancelAddToHomeScreenButton().waitForExists(waitingTime)
-        cancelAddToHomeScreenButton().click()
+        mDevice.findObject(UiSelector().textContains("Cancel"))
+            .waitForExists(waitingTime)
+        var cancelButton = mDevice.findObject(By.textContains("Cancel"))
+        if (cancelButton == null) {
+            mDevice.findObject(UiSelector().textContains("CANCEL"))
+                .waitForExists(waitingTime)
+            cancelButton = mDevice.findObject(By.textContains("CANCEL"))
+        }
+        cancelButton.click()
     }
 
     fun clickAddAutomaticallyToHomeScreenButton() {
@@ -37,10 +45,6 @@ class AddToHomeScreenRobot {
             return BrowserRobot.Transition()
         }
     }
-
-    private fun cancelAddToHomeScreenButton() = mDevice.findObject(
-        UiSelector().text("Cancel")
-    )
 
     private fun addAutomaticallyToHomeScreenButton() = mDevice.findObject(
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.CINNAMON_BUN) {

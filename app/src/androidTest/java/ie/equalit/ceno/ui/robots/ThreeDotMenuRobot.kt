@@ -64,6 +64,8 @@ class ThreeDotMenuRobot {
     fun verifyAddBookmarksButtonExists() = assertAddBookmarksButtonExists()
     fun verifyBookmarksButtonExists() = assertBookmarksButtonExists()
 
+    fun clickAddOrRemoveBookmark() = addOrRemoveBookmarksButton().click()
+
     class Transition {
 
         fun goForward(interact: BrowserRobot.() -> Unit): BrowserRobot.Transition {

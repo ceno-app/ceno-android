@@ -20,6 +20,7 @@ import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.Paths
 import java.security.SecureRandom
+import kotlin.io.path.exists
 import kotlin.io.path.listDirectoryEntries
 
 class Ouinet(
@@ -34,6 +35,7 @@ class Ouinet(
     val proxyAccessPassword = generateRandomToken()
 
     fun setConfig() {
+        upgradeSavedOpts()
         val dnsProtocols = if (!isDohDisabledForLocale())
             Settings.getDnsProtocols(context)
         else
@@ -44,12 +46,17 @@ class Ouinet(
         )
         val cacheType = CenoSettings.getCacheType(context)
         val injectorTlsCert = BuildConfig.INJECTOR_TLS_CERT.assetToString(context)
+
+        val btBootstrapsByLocale = getBtBootstrapExtras() ?: emptySet()
+        val btBootstrapsConfigured = CenoSettings.getLocalBTSources(context) ?: emptySet()
+        val btBootstraps = btBootstrapsByLocale.union(btBootstrapsConfigured)
+
         val configBuilder = Config.ConfigBuilder(context)
             .setCacheHttpPubKey(BuildConfig.CACHE_PUB_KEY)
             .setInjectorTlsCert(injectorTlsCert)
             .setTlsCaCertStoreDir(context.resources.getString(R.string.cacert_file_path))
             .setCacheType(cacheType)
-            .setBtBootstrapExtras(getBtBootstrapExtras())
+            .setBtBootstrapExtras(btBootstraps)
             .setListenOnTcp(context.getString(R.string.loopback_ip) + ":" + BuildConfig.PROXY_PORT)
             .setFrontEndEp(context.getString(R.string.loopback_ip) + ":" + BuildConfig.FRONTEND_PORT)
             .setErrorPagePath(getErrorPagePath())
@@ -62,7 +69,7 @@ class Ouinet(
             .setDisableOriginAccess(!CenoSettings.isOriginAccessEnabled(context))
             .setDisableInjectorAccess(!CenoSettings.isInjectorAccessEnabled(context))
             .setDisableProxyAccess(!CenoSettings.isProxyAccessEnabled(context))
-            .setDropSavedOpts(true)
+            .setDropSavedOpts(false)
 
         if (BuildConfig.METRICS_SERVERS.isNotEmpty()) {
             val metricsPubKey =
@@ -202,7 +209,7 @@ class Ouinet(
         }
     }
 
-    fun getI2pdExe(): Path {
+    private fun getI2pdExe(): Path {
         require(!context.applicationInfo.nativeLibraryDir.isNullOrEmpty())
         val libDir: Path
         try {
@@ -219,6 +226,24 @@ class Ouinet(
             throw IllegalArgumentException("the file $exePath does not exist, what exists in libDir is [$ls]")
         }
         return exePath
+    }
+
+    private fun upgradeSavedOpts() {
+        // Upgrades Ouinet client's saved configuration to be compatible with v1.8.0
+        // which does not have the disable-cache-access option
+        val ouinetDir = Paths.get("${context.filesDir.absolutePath}/ouinet")
+        if (ouinetDir.exists()) {
+            val saveConfFile = File("$ouinetDir/ouinet-client.saved.conf")
+            if (saveConfFile.exists()) {
+                var newFileContent = ""
+                saveConfFile.readLines().forEach {
+                    if (!it.contains("disable-cache-access")) {
+                        newFileContent += it + "\r\n"
+                    }
+                }
+                saveConfFile.writeText(newFileContent)
+            }
+        }
     }
 
     companion object {

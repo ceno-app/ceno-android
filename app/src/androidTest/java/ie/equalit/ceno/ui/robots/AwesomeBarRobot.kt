@@ -100,6 +100,17 @@ class AwesomeBarRobot {
             BrowserRobot().interact()
             return BrowserRobot.Transition()
         }
+
+        fun goBack(interact: BrowserRobot.() -> Unit): BrowserRobot.Transition {
+            mDevice.pressBack()
+            mDevice.findObject(
+                UiSelector()
+                    .resourceId("$packageName:id/mozac_browser_toolbar_progress"),
+            )
+                .waitUntilGone(waitingTime)
+            BrowserRobot().interact()
+            return BrowserRobot.Transition()
+        }
     }
 }
 

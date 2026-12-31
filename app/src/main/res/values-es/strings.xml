@@ -434,7 +434,7 @@
     <string name="test_metrics_dialog_failed">Las métricas de prueba no han sido enviadas al cliente local</string>
     <string name="dialog_external_url_message">Pulse continuar para abrir la siguiente URL -\n\n%1$s</string>
     <string name="dialog_external_url_title">¿Está seguir que desea abrir las URL desde aplicaciones externas?</string>
-    <string name="preferences_verify_external_url">Advierta antes de abrir URLs de otras aplicaciones</string>
+    <string name="preferences_verify_external_url">Advierta antes de abrir las URL de otras apls</string>
     <string name="secure_screen_category">Pantalla segura</string>
     <string name="preferences_secure_screen">Habilitar pantalla segura</string>
     <string name="preferences_secure_screen_summary">Oculta la vista actual cuando intercambia las aplicaciones y previene capturas de pantalla</string>
@@ -450,4 +450,59 @@
     <string name="dns_protocol_over_https_with_fallback_to_system_dns">DNS-over-HTTPS con retroceso al DNS del sistema</string>
     <string name="dns_category">Protocolo de DNS</string>
     <string name="edit_bookmark_label">Editar</string>
+    <string name="default_telegram_channel">https://tg.ceno.app</string>
+    <string name="telegram_topsites_title">Telegram</string>
+    <string name="preferences_hide_telegram_channels">Ocultar canales de Telegram</string>
+    <string name="telegram_channels_bookmark_folder_title">Canales Telegram</string>
+    <string name="saved_in_bookmarks">Guardado en \"Marcadores\"</string>
+    <string name="preferences_access_local_network">Acceso a red local</string>
+    <string name="back_button_description">botón atrás</string>
+    <string name="preferences_log_level">Nivel bitácora</string>
+    <string name="change_log_level">Cambiar nivel de bitácora</string>
+    <string name="mozac_browser_errorpages_archive_check_button" tools:ignore="UnusedResources">Compruebe la existencia de una versión archivada</string>
+    <string name="mozac_browser_errorpages_archive_checking" tools:ignore="UnusedResources">Verificación de archivador</string>
+    <string name="mozac_browser_errorpages_archive_retry" tools:ignore="UnusedResources">Intente de nuevo.</string>
+    <string name="mozac_browser_errorpages_archive_search_web" tools:ignore="UnusedResources">Búsqueda en la Web</string>
+    <string name="mozac_browser_errorpages_archive_unreachable" tools:ignore="UnusedResources">No es capaz de alcanzar al servicio de archivador.</string>
+    <string name="mozac_feature_prompts_update_address_prompt_title" tools:ignore="UnusedResources">¿Actualizo dirección?</string>
+    <string name="mozac_browser_errorpages_archive_not_found" tools:ignore="UnusedResources">Versión archivada no encontrada.</string>
+    <string name="hide_telegram_channel">Ocultar</string>
+    <string name="unhide_telegram_channel">Desocultar</string>
+    <string name="default_channel_1_title">aljazeeraenglishnews</string>
+    <string name="default_channel_1_title_ir">bbcpersian</string>
+    <string name="default_channel_2_title_ir">euronewspe</string>
+    <string name="default_channel_3_title_ir">Farsi_Iranwire</string>
+    <string name="default_channel_4_title_ir">Hengaw_Org</string>
+    <string name="default_channel_5_title_ir">hranews</string>
+    <string name="default_channel_6_title_ir">IranintlTV</string>
+    <string name="default_channel_7_title_ir">ManotoTV</string>
+    <string name="default_channel_8_title_ir">paskoocheh</string>
+    <string name="default_channel_9_title_ir">radiofarda</string>
+    <string name="default_channel_10_title_ir">tavaanatech</string>
+    <string name="default_channel_11_title_ir">VahidOnline</string>
+    <string name="default_channel_1_title_ru">agentstvonews</string>
+    <string name="default_channel_2_title_ru">ArkHelps</string>
+    <string name="default_channel_3_title_ru">asiansofrussia</string>
+    <string name="default_channel_4_title_ru">cenochannel</string>
+    <string name="default_channel_5_title_ru">CorruptionTV</string>
+    <string name="default_channel_6_title_ru">deptone</string>
+    <string name="default_channel_7_title_ru">eschulmann</string>
+    <string name="default_channel_8_title_ru">femagainstwar</string>
+    <string name="default_channel_9_title_ru">freeburyatiafoundation</string>
+    <string name="default_channel_10_title_ru">iditelesom_help</string>
+    <string name="default_channel_11_title_ru">kedr_media</string>
+    <string name="default_channel_12_title_ru">kosa_media</string>
+    <string name="default_channel_13_title_ru">meduzalive</string>
+    <string name="default_channel_14_title_ru">no_torture</string>
+    <string name="default_channel_15_title_ru">novaya_pishet</string>
+    <string name="default_channel_16_title_ru">ovdinfo</string>
+    <string name="default_channel_17_title_ru">parniplus_com</string>
+    <string name="default_channel_18_title_ru">peaceplea</string>
+    <string name="default_channel_19_title_ru">russianlgbtnet</string>
+    <string name="default_channel_20_title_ru">spherequeer</string>
+    <string name="default_channel_21_title_ru">truestorymedia</string>
+    <string name="default_channel_22_title_ru">zatelecom</string>
+    <string name="pref_telegram_channels_bookmark_guid">pref_telegram_channels_bookmark_guid</string>
+    <string name="pref_hidden_telegram_channels">pref_hidden_telegram_channels</string>
+    <string name="pref_top_sites_bookmark_guid">pref_top_sites_bookmark_guid</string>
 </resources>

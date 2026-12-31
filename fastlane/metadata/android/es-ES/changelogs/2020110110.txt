@@ -1,0 +1,3 @@
+### Reparado
+
+- No es capaz de agregar enlaces a página inicial en previas versiones

@@ -1,0 +1,3 @@
+### Cambiado
+
+- Actualiza Android-Components a v149.0.2

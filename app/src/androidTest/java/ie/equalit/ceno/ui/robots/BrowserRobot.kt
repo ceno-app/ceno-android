@@ -32,7 +32,6 @@ class BrowserRobot {
     * document.querySelector('#testContent').innerText == expectedText
     */
     fun verifyPageContent(expectedText: String) {
-        mDevice.waitForObjects(mDevice.findObject(UiSelector().resourceId("android.webkit.WebView")))
         assertTrue(
             mDevice.findObject(
                 UiSelector()
@@ -151,6 +150,11 @@ class BrowserRobot {
                     mDevice.findObject(UiSelector().textContains("SELECT ALL"))
                         .waitForExists(waitingTime)
                     selectAllText = mDevice.findObject(By.textContains("SELECT ALL"))
+                }
+                if (selectAllText == null) {
+                    mDevice.findObject(UiSelector().textContains("Select All"))
+                        .waitForExists(waitingTime)
+                    selectAllText = mDevice.findObject(By.textContains("Select All"))
                 }
                 selectAllText.click()
             }

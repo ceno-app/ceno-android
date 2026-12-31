@@ -118,14 +118,26 @@ class ScreenshotGenerator {
                 waitForPermissionsTooltip()
                 takeScreenshotWithWait("onboarding_permissions")
                 clickPermissions()
-                permissionAllowButton().waitForExists(waitingTime)
-                if (permissionAllowButton().exists()) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    //for allowing notifications
+                    permissionAllowButton().waitForExists(waitingTime)
                     takeScreenshotWithWait("onboarding_permissions_notifications")
                     permissionAllowButton().click()
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.CINNAMON_BUN) {
+                        // Android 17+ has an additional prompt for allowing notifications
+                        permissionAllowButton().waitForExists(waitingTime)
+                        takeScreenshotWithWait("onboarding_permissions_notifications_17")
+                        permissionAllowButton().click()
+                    }
+                    //for battery optimizations
+                    if (backgroundAllowButton().waitForExists(waitingTime)) {
+                        takeScreenshotWithWait("onboarding_permissions_optimisation")
+                        backgroundAllowButton().click()
+                    }
                 }
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                    backgroundAllowButton().waitForExists(waitingTime)
-                    if (backgroundAllowButton().exists()) {
+                else {
+                    //for battery optimizations
+                    if (backgroundAllowButton().waitForExists(waitingTime)) {
                         takeScreenshotWithWait("onboarding_permissions_optimisation")
                         backgroundAllowButton().click()
                     }
@@ -469,8 +481,10 @@ class ScreenshotGenerator {
                 takeScreenshotWithWait("tabs_tray_three_dot")
             }
             .closeMenu {
+                mDevice.waitForIdle(waitingTime)
             }
             .goBackFromTabTray {
+                mDevice.waitForIdle(waitingTime)
             }
         homepage {
         }.openPersonalHomepage {
@@ -507,9 +521,10 @@ class ScreenshotGenerator {
         additionalDeveloperToolsScreenshots()
         changeLanguageScreenshots()
         enableBridgeModeScreenshots()
-        injectorSourceScreenshots()
-        cachedContentScreenshots()
-        dcacheSourceScreenshots()
+        // Browserstack devices crash when we make requests via injector access, skip these steps
+        //injectorSourceScreenshots()
+        //cachedContentScreenshots()
+        //dcacheSourceScreenshots()
         tabsTrayScreenshots()
     }
 }

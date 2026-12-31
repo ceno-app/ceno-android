@@ -127,6 +127,14 @@ Clean up repo after changes required for play store upload
 
 Run tasks if new commits have been made to develop
 
+### android startTestSuite
+
+```sh
+[bundle exec] fastlane android startTestSuite
+```
+
+Build test APKs and run test suite script
+
 ### android prepareRelease
 
 ```sh

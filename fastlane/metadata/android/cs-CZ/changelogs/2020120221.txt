@@ -1,0 +1,4 @@
+### Opraveno
+
+- Výjimka NullPointerException související se zpracováním rss-anounce.xml se nyní zachytává
+- Výjimka IllegalStateException v SettingsFragment se nyní zachytává

@@ -6,47 +6,45 @@
 
 package ie.equalit.ceno.helpers
 
+import androidx.test.core.app.ActivityScenario
 import androidx.test.espresso.IdlingRegistry
-import androidx.test.rule.ActivityTestRule
 import ie.equalit.ceno.BrowserActivity
+import org.junit.rules.ExternalResource
 
-/**
- * A [org.junit.Rule] to handle shared test set up for tests on [BrowserActivity].
- *
- * @param initialTouchMode See [ActivityTestRule]
- * @param launchActivity See [ActivityTestRule]
- */
-class BrowserActivityTestRule(
-    initialTouchMode: Boolean = false,
-    launchActivity: Boolean = true,
-
-    ) : ActivityTestRule<BrowserActivity>(
-    BrowserActivity::class.java,
-    initialTouchMode,
-    launchActivity
-) {
-
+/** A [org.junit.Rule] to handle shared test set up for tests on [BrowserActivity]. */
+class BrowserActivityTestRule : ExternalResource() {
     /**
      * Ensures the test doesn't advance until session page load is completed.
      *
-     * N.B.: in the current implementation, tests pass without this so it seems to be
-     * unnecessary: I think this is because the progress bar animation acts as the
-     * necessary idling resource. However, we leave this in just in case the
-     * implementation changes and the tests break. In that case, this code might be
-     * broken because it's not used, and thus tested, at present.
+     * N.B.: in the current implementation, tests pass without this so it seems to be unnecessary: I think this is
+     * because the progress bar animation acts as the necessary idling resource. However, we leave this in just in case
+     * the implementation changes and the tests break. In that case, this code might be broken because it's not used,
+     * and thus tested, at present.
      */
-
     private lateinit var loadingIdlingResource: SessionLoadedIdlingResource
+    private lateinit var scenario: ActivityScenario<BrowserActivity>
 
-    override fun beforeActivityLaunched() {
-        loadingIdlingResource = SessionLoadedIdlingResource().also {
-            IdlingRegistry.getInstance()
-                .register(it)
+    val activity: BrowserActivity
+        get() {
+            var result: BrowserActivity? = null
+            scenario.onActivity { result = it }
+            return checkNotNull(result) { "Activity unavailable — scenario may be in a terminal state" }
         }
+
+    override fun before() {
+        loadingIdlingResource =
+            SessionLoadedIdlingResource().also {
+                IdlingRegistry.getInstance().register(it)
+            }
+        scenario = ActivityScenario.launch(BrowserActivity::class.java)
     }
 
-    override fun afterActivityFinished() {
-        IdlingRegistry.getInstance()
-            .unregister(loadingIdlingResource)
+    override fun after() {
+        scenario.close()
+        IdlingRegistry.getInstance().unregister(loadingIdlingResource)
+    }
+
+    fun restart() {
+        scenario.recreate()
     }
 }
